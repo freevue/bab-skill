@@ -112,3 +112,8 @@ type: log
 - [diffProse](unit/prose/diffProse.md)에 새 위반의 비교 키, 중복과 파일 경계를 정의했습니다.
 - [한글 문서 정책](policy/document-writing.md)에 기존 위반과 실행 오류의 처리 기준을 연결했습니다.
 - 내용이 같은 문서의 재검사와 코드 울타리 판독의 반복 복사를 제거했습니다.
+
+## [2026-12-04] spec | #44 | 검사 입력·심볼·큐 판정 보정
+
+- [정책](policy/inspection-inputs.md)과 [기능](feature/inspection-inputs.md)에 판독 경계와 반례 TC를 정의했습니다.
+- 공용 Markdown·사용 관계 유닛과 기존 중요도·공개 문서·Rust·큐 계약을 보정했습니다.

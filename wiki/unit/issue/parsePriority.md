@@ -2,7 +2,7 @@
 name: parsePriority
 type: unit
 module: plugins/bab/ci
-issues: []
+issues: [44, ]
 code: [plugins/bab/ci/issue-sync.mjs]
 ---
 
@@ -34,7 +34,7 @@ Python으로 재현하면 이름은 `parsePriority`, 선언은 `def parsePriorit
 
 다음 순서를 유지합니다. 없는 값을 기본 중요도로 바꾸거나, 본문 전체에서 중요도를 찾지 않습니다.
 
-1. body가 null 또는 undefined이면 빈 문자열로 읽습니다.
+1. body가 null 또는 undefined이면 빈 문자열로 읽습니다. maskMarkdownExamples로 코드 울타리와 HTML 주석을 공백 처리합니다.
 2. 첫 중요도 제목 뒤부터 다음 중요도 제목 앞까지를 선택합니다. 다음 중요도 제목이 없으면 본문 끝까지 선택합니다. 첫 제목이 없거나 선택한 섹션이 비었으면 undefined를 반환합니다.
 3. 선택한 섹션에서 다음 일반 제목 앞까지만 남깁니다. 그 뒤의 중요도 값은 읽지 않습니다.
 4. 남긴 내용에서 닫힌 HTML 주석을 모두 제거합니다. 제거한 자리에 공백을 넣지 않습니다.
@@ -58,7 +58,7 @@ Python으로 재현하면 이름은 `parsePriority`, 선언은 `def parsePriorit
 
 반복된 중요도 제목은 일반 제목과 별도로 섹션을 끝냅니다. 따라서 공백 없는 `#Priority`나 `###중요도`도 앞 섹션을 끝냅니다.
 
-제목을 먼저 자르므로 HTML 주석 안의 제목도 섹션을 끝낼 수 있습니다. 코드 블록은 별도로 제거하지 않습니다. 이 둘은 현재 동작의 한계입니다.
+제목과 값은 예시·주석을 가린 본문에서 읽습니다. 주석의 내부 제목은 섹션을 끝내지 않으며 주석 양옆 글자를 합쳐 새 값을 만들지 않습니다.
 
 ## 사용법
 
@@ -95,10 +95,10 @@ parsePriority('# What\nP1') // undefined
 | UT-parsePriority-13 | 빈 문자열, null, undefined | 모두 undefined |
 | UT-parsePriority-14 | `# Priority\r\nP0\r\n# What\r\nP2` | P0 |
 | UT-parsePriority-15 | `# Priority\n#### 메모\nP2` | P2 |
-| UT-parsePriority-16 | `# Priority\n<!-- 미완료 P3` | P3 |
-| UT-parsePriority-17 | 코드 블록 안에 있는 `# Priority\nP2` | P2 |
-| UT-parsePriority-18 | `# Priority\n<!--\n# What\n-->\nP2` | undefined |
-| UT-parsePriority-19 | `# Priority\nP<!-- 설명 -->1` | P1 |
+| UT-parsePriority-16 | `# Priority\n<!-- 미완료 P3` | undefined |
+| UT-parsePriority-17 | 코드 블록 안에 있는 `# Priority\nP2` | undefined |
+| UT-parsePriority-18 | `# Priority\n<!--\n# What\n-->\nP2` | P2 |
+| UT-parsePriority-19 | `# Priority\nP<!-- 설명 -->1` | undefined |
 | UT-parsePriority-20 | `# Priority` 뒤에 NBSP, 줄바꿈, P0 | P0 |
 | UT-parsePriority-21 | `# Priority` 뒤에 U+0085, 줄바꿈, P0 | undefined |
 | UT-parsePriority-22 | 숫자 1, 불리언 false | 모두 TypeError |

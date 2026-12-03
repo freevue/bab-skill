@@ -2,7 +2,7 @@
 name: readWikiPaths
 type: unit
 module: sync
-issues: [30]
+issues: [30, 44]
 code: [plugins/bab/skills/sync/scripts/queue-next.mjs]
 ---
 
@@ -28,9 +28,9 @@ JavaScript의 타입은 표의 계약입니다. 선언의 정적 타입 비교�
 
 ## 내부 로직
 
-1. 1~3단계 Wiki 또는 관련 wiki 제목을 대소문자 구분 없이 찾습니다.
+1. maskMarkdownExamples로 예시·주석을 제외한 뒤 1~3단계 Wiki 또는 관련 wiki 제목을 대소문자 구분 없이 찾습니다.
 2. 다음 1~3단계 제목 전까지 읽고 HTML 주석을 제거합니다.
-3. wiki/로 시작하며 공백, 닫는 괄호와 백틱 전까지의 경로를 반환합니다.
+3. wiki 경로의 앵커를 제외하고 POSIX 정규화·중복 제거를 수행합니다. wiki 밖·역슬래시·Markdown 아닌 경로는 오류입니다.
 
 ## 사용법
 
@@ -51,3 +51,5 @@ const result = readWikiPaths('# Wiki\nwiki/feature/settings.md')
 | --- | --- | --- |
 | UT-readWikiPaths-01 | Wiki 경로, HTML 주석과 다음 섹션 | Wiki의 실제 경로만 반환 |
 | UT-readWikiPaths-02 | 옛 제목 또는 본문 없음 | 옛 제목 경로 또는 빈 배열 |
+
+코드·주석 속 예시는 판독하지 않습니다. 보호 중 경로가 잘못됐으면 오류로 중단해 보호를 생략하지 않습니다.

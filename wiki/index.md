@@ -9,6 +9,8 @@ type: index
 
 ## 정책
 
+- [검사 입력의 판독](policy/inspection-inputs.md)
+
 | 페이지 | 설명 |
 | --- | --- |
 | [검증 범위](policy/verification-scope.md) | 핫픽스 검증 선택·전체 확대·결과 재사용 |
@@ -22,6 +24,8 @@ type: index
 
 ## 기능
 
+- [검사 입력 보정](feature/inspection-inputs.md)
+
 | 페이지 | 설명 |
 | --- | --- |
 | [핫픽스 검증](feature/hotfix-verification.md) | hotfix 진입과 sync·audit의 실행 근거 공유 |
@@ -34,6 +38,9 @@ type: index
 | [언어별 드리프트 검사](feature/drift-language-support.md) | 지원 범위·CLI·CI·감시 |
 
 ## 유닛
+
+- [maskMarkdownExamples](unit/inspection/maskMarkdownExamples.md)
+- [readUnitUsage](unit/inspection/readUnitUsage.md)
 
 | 페이지 | 설명 |
 | --- | --- |
