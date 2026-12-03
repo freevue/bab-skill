@@ -979,6 +979,12 @@ For changes that affect operations, link the target environment and version, pos
 
 [Handoff procedure](../plugins/bab/skills/wiki/references/operational-handoff.md)
 
+### Design decision evidence
+
+For important contract, storage, permission, or shared-structure decisions, record actual alternatives, the choice, accepted drawbacks, and review conditions in the existing Why and How. Separate facts from assumptions and unmeasured claims. Explain constraints when only one option is viable. Link current constraints and review conditions in wiki policies. A review condition triggers a proposal, not an automatic policy or code change. Small local edits need no separate design document or approval.
+
+[Design decision procedure](../plugins/bab/skills/wiki/references/design-decisions.md)
+
 ## Spec queue
 
 The queue selects decided issues in a fixed order and runs bab sync one issue at a time.
