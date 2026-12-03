@@ -973,6 +973,12 @@ For changes to permission, verification scope, or evidence decisions, compare re
 
 [Evaluation procedure](../plugins/bab/skills/audit/references/skill-evaluation.md)
 
+### Operational handoff
+
+For changes that affect operations, link the target environment and version, post-deployment checks, observation period, failure criteria, recovery steps, and owners in the PR. Ask about missing values and state limits for irreversible data changes. Record implementation checks and current operational acceptance separately. Distinguish pending deployment, missing execution permission, and missing evidence. For changes without operational impact, record one reason.
+
+[Handoff procedure](../plugins/bab/skills/wiki/references/operational-handoff.md)
+
 ## Spec queue
 
 The queue selects decided issues in a fixed order and runs bab sync one issue at a time.
