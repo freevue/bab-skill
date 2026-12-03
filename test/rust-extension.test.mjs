@@ -15,7 +15,7 @@ const project = (context, { lock = true, fail = '', tools = true } = {}) => {
   writeFileSync(join(root, 'Cargo.toml'), '[package]\nname="sample"\nversion="0.1.0"')
   if (lock) writeFileSync(join(root, 'Cargo.lock'), 'version = 4')
   if (tools) for (const name of ['cargo', 'rustc']) writeFileSync(join(root, 'bin', name),
-    `#!/bin/sh\nprintf '%s\\n' "$*"\nif [ "$1" = "${fail}" ] && [ "$2" != "--version" ]; then exit 1; fi\n`, { mode: 0o700 })
+    `#!/bin/sh\nif [ "$RUSTUP_AUTO_INSTALL" != "0" ]; then exit 9; fi\nprintf '%s\\n' "$*"\nif [ "$1" = "${fail}" ] && [ "$2" != "--version" ]; then exit 1; fi\n`, { mode: 0o700 })
   const run = () => spawnSync(process.execPath, [script, root, '--json'], {
     encoding: 'utf8', env: { ...process.env, PATH: join(root, 'bin') },
   })
@@ -49,6 +49,12 @@ test('FT-rust-native-02: 불명 수신자·trait·매크로는 미검증을 유�
   assert.ok(readRust('fn app<Value>(value: Value) { value.get(); }').featureError)
   assert.ok(readRust('struct Counter; fn app(value: Counter) { let value = 1; value.get(); }').featureError)
   assert.ok(readRust('struct Counter; fn app<Counter>(value: Counter) { value.get(); }').featureError)
+  for (const body of ['for value in others { value.get(); }', 'if let Some(value) = other { value.get(); }',
+    'match other { Some(value) => value.get(), _ => 0 }', 'let call = |value: &Other| value.get();',
+    'let call = &|value: &Other| value.get();', 'let call = loop { break |value: &Other| value.get(); };']) {
+    const source = `struct Counter; fn app(value: &Counter, others: &[Other], other: Option<Other>) { ${body} }`
+    assert.ok(readRust(source).featureError, source)
+  }
 })
 
 test('FT-rust-native-01: 메서드 형상의 일치·불일치를 실제 CLI가 판정한다', (context) => {

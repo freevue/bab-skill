@@ -5,7 +5,8 @@ import { resolve, join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
 const invoke = (root, command, args) => {
-  const result = spawnSync(command, args, { cwd: root, encoding: 'utf8', shell: false, timeout: 120000, maxBuffer: 2 * 1024 * 1024 })
+  const result = spawnSync(command, args, { cwd: root, env: { ...process.env, RUSTUP_AUTO_INSTALL: '0' },
+    encoding: 'utf8', shell: false, timeout: 120000, maxBuffer: 2 * 1024 * 1024 })
   return { command, args, exitCode: result.status, stdout: result.stdout ?? '', stderr: result.stderr ?? '',
     error: result.error?.message ?? (result.signal ? `실행 신호: ${result.signal}` : undefined) }
 }

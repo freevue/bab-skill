@@ -39,7 +39,7 @@ Rust 판독 결과의 functions·types는 이름을 키로 한 Map입니다. 각
 usedNames는 직접 호출의 마지막 이름과 소유타입::메서드 이름의 Set입니다. references는 별칭을 푼 전체 경로의 Set입니다. tokenizeRust는 value·start·end 토큰 배열과 error를 반환합니다.
 syntaxFor는 extract·call·fields 함수를 반환합니다.
 
-비제네릭 inherent impl의 메서드는 소유타입::메서드로 식별합니다. self·&self·&mut self를 매개변수로 읽습니다. 외부 mod 선언과 그룹 use를 읽되 trait impl·inline mod·매크로 확장은 미검증입니다.
+비제네릭 inherent impl의 메서드는 소유타입::메서드로 식별합니다. self·&self·&mut self를 매개변수로 읽습니다. let·for의 이름 가림은 기존 타입을 제거합니다. 복잡한 패턴·match·비어 있지 않은 pipe 구간·중첩 함수의 바인딩 범위를 확정하지 못하면 기능 관계를 미검증으로 남깁니다. 외부 mod 선언과 그룹 use를 읽되 trait impl·inline mod·매크로 확장은 미검증입니다.
 
 ## 사용법
 
@@ -60,3 +60,5 @@ readRust(text)
 | --- | --- | --- |
 | UT-readRust-01 | 지원 선언과 표 | 정확한 선언과 항목 반환 |
 | UT-readRust-02 | 경계 문법과 지원 밖 선언 | 가짜 선언 제외 또는 미검증 |
+
+비어 있지 않은 pipe 구간은 closure와 연산을 구별할 수 없어 보수적으로 미검증으로 남깁니다. 이 제한을 줄이려면 범위 해석이 가능한 판독기가 필요합니다.

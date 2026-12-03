@@ -75,9 +75,13 @@ export const rustParts = {
     const references = new Set()
     const bindings = new Set(params.map(({ name }) => name))
     const receiverTypes = new Map(params.map(({ name, type }) => [name, type.replace(/^&(?:'\w+)?\s*(?:mut\s+)?/, '').trim()]))
+    const lastPipe = tokens.findLastIndex((token) => token.value === '|')
     let error
     for (let index = 0; index < tokens.length; index += 1) {
       const value = tokens[index].value
+      // shortcut: 범위 해석기를 도입하기 전에는 비어 있지 않은 pipe 구간을 미검증으로 보존합니다.
+      const closure = value === '|' && index < lastPipe && tokens[index - 1]?.value !== '|' && tokens[index + 1]?.value !== '|'
+      if (closure || ['match', 'fn'].includes(value)) error = 'closure·match·중첩 함수의 바인딩 범위는 지원 밖입니다'
       const macro = value === '!' && rustTokens.name(tokens[index - 1]?.value) &&
         !['return', 'if', 'while', 'else', 'match'].includes(tokens[index - 1]?.value) && ['(', '[', '{'].includes(tokens[index + 1]?.value)
       const method = value === '.' && rustTokens.name(tokens[index + 1]?.value) && ['(', '::'].includes(tokens[index + 2]?.value)
@@ -92,9 +96,11 @@ export const rustParts = {
         } else error = '수신자 타입을 확정하지 못한 메서드는 지원 밖입니다'
       }
       if (value === ')' && tokens[index + 1]?.value === '(') error = '간접 호출 관계는 지원 밖입니다'
-      if (value === 'let') {
-        const binding = tokens[index + (tokens[index + 1]?.value === 'mut' ? 2 : 1)]?.value
-        if (!rustTokens.name(binding)) error = '패턴 바인딩 관계는 지원 밖입니다'
+      if (['let', 'for'].includes(value)) {
+        const bindingIndex = index + (tokens[index + 1]?.value === 'mut' ? 2 : 1)
+        const binding = tokens[bindingIndex]?.value
+        const endings = value === 'for' ? ['in'] : ['=', ':', ';']
+        if (!rustTokens.name(binding) || !endings.includes(tokens[bindingIndex + 1]?.value)) error = '패턴 바인딩 관계는 지원 밖입니다'
         else { bindings.add(binding); receiverTypes.delete(binding) }
       }
       if (!rustTokens.name(value) || tokens[index - 1]?.value === 'fn') continue

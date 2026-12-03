@@ -28,7 +28,7 @@ export function checkRustProject(root)
 
 1. root가 디렉터리이고 Cargo.toml이 일반 파일인지 확인합니다. 아니면 예외를 발생시킵니다.
 2. Cargo.lock이 없으면 incomplete와 이유를 반환하며 명령을 실행하지 않습니다.
-3. cargo·rustc·rustfmt·clippy 버전을 확인합니다. 실패하거나 실행할 수 없으면 incomplete입니다.
+3. 자식 환경에 RUSTUP_AUTO_INSTALL=0을 지정해 rustup의 자동 toolchain 설치를 막고 cargo·rustc·rustfmt·clippy 버전을 확인합니다. 실패하거나 실행할 수 없으면 incomplete입니다.
 4. cargo fmt --all -- --check, cargo clippy --workspace --all-targets --locked --offline -- -D warnings, cargo test --workspace --locked --offline을 shell 없이 순서대로 실행합니다.
 5. 실행 cwd는 root, 명령별 제한은 120초·출력 2MiB입니다. 실행 오류·타임아웃은 incomplete, 실제 0 아닌 종료는 fail이며 fail이 incomplete보다 우선합니다.
 6. 모든 검사가 0이면 pass입니다. workspace의 기본 feature를 사용하며 임의 feature·target 조합을 실행했다고 주장하지 않습니다.

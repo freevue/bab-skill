@@ -18,6 +18,10 @@ Node v24.22.3, macOS arm64에서 실행했습니다.
 메서드 선언부를 본문에서 분리한 뒤 self를 읽는 반례를 추가해 수정했습니다.
 소스의 함수·타입·별칭에 없는 수신자와 generic·로컬 변수로 가려진 이름은 확정하지 않습니다.
 
+후속 독립 감사에서 for 바인딩이 바깥 수신자 타입으로 남는 반례를 발견했습니다. let·for의 가림과 복잡한 패턴·match·closure·중첩 함수 보호를 추가했습니다.
+첫 확대 반례는 보정 전 12개 중 5개 실패했습니다. rustup 자동 설치를 막는 자식 환경의 반례도 포함합니다.
+후속 감사의 borrowed·break closure 반례도 추가해 pipe 구간을 보수적으로 보호했습니다. 마지막 확대 반례 12개는 모두 통과했습니다.
+
 ## 실제 Cargo 실행
 
 fixture의 [manifest](../../test/fixtures/rust-native/Cargo.toml), [lockfile](../../test/fixtures/rust-native/Cargo.lock), [진입 소스](../../test/fixtures/rust-native/src/lib.rs)와 [모듈](../../test/fixtures/rust-native/src/model.rs)을 보존했습니다.
@@ -40,6 +44,7 @@ node plugins/bab/skills/audit/scripts/rust-check.mjs .bab-test-update-20261204/n
 | test | `--workspace --locked --offline`, 단위 1 통과·실패 0, doctest 0, 종료 0 |
 
 [원본 결과](evidence/native-rust.json)에 전체 명령·도구 출력·종료 결과를 보존했습니다.
+최종 재실행은 모든 자식에 RUSTUP_AUTO_INSTALL=0을 지정한 조건입니다.
 Cargo는 이 fixture의 메서드·그룹 import·외부 모듈·매크로를 실제로 컴파일하고 실행했습니다.
 기본 feature·현재 호스트의 관측이며 다른 target·feature·실제 소비 저장소의 성공으로 확대하지 않습니다.
 

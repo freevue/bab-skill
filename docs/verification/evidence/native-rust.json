@@ -68,7 +68,7 @@
       ],
       "exitCode": 0,
       "stdout": "",
-      "stderr": "    Checking bab-native-fixture v0.1.0 (/Users/freevue/Desktop/Project/bab-skill/.bab-test-update-20261204/native-rust)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.91s\n"
+      "stderr": "    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.05s\n"
     },
     {
       "command": "cargo",
@@ -80,7 +80,7 @@
       ],
       "exitCode": 0,
       "stdout": "\nrunning 1 test\ntest tests::preserves_value ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n",
-      "stderr": "   Compiling bab-native-fixture v0.1.0 (/Users/freevue/Desktop/Project/bab-skill/.bab-test-update-20261204/native-rust)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.51s\n     Running unittests src/lib.rs (target/debug/build/bab-native-fixture/9cc210f7adb7960e/out/bab_native_fixture-9cc210f7adb7960e)\n   Doc-tests bab_native_fixture\n"
+      "stderr": "    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.04s\n     Running unittests src/lib.rs (target/debug/build/bab-native-fixture/9cc210f7adb7960e/out/bab_native_fixture-9cc210f7adb7960e)\n   Doc-tests bab_native_fixture\n"
     }
   ],
   "reason": ""
