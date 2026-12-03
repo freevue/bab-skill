@@ -870,6 +870,10 @@ CI는 검사 코드 2를 즉시 중단하며 코드 4를 성공으로 바꾸지 
 
 [설계 기록](../plugins/bab/skills/wiki/references/design-decisions.md)
 
+### Rust 실행 검사
+
+형상 대조와 별도로 실제 Cargo fmt·clippy·test가 필요하면 [Rust 실행 절차](../plugins/bab/skills/audit/references/rust-verification.md)를 사용합니다. 기존 도구·lockfile로 명시 호출하며 자동 설치·다운로드를 하지 않습니다. Cargo 성공은 형상 미검증이나 실제 운영 인수를 해소하지 않습니다.
+
 ## 스펙 큐
 
 확정된 이슈를 정해진 순서로 하나씩 골라 bab sync를 실행합니다. 사용자가 요청한 경우에만 에이전트의 반복 실행 기능을 사용합니다.

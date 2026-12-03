@@ -107,6 +107,8 @@ node <플러그인 루트>/ci/drift-check.mjs <저장소 루트>
 그림·표·코드·담당 유닛·TC를 양방향으로 대조합니다. 명세 기준·코드 해석·실행 관측을 구분하고 실행 근거가 없으면 동작은 미검증으로 보고합니다.
 새 그림이나 여덟 관점 전체를 일괄 요구하지 않습니다. 상태도 적용 대상 UI의 누락은 공통 기준으로 판단합니다.
 
+Rust 실제 실행이 필요하면 [Rust 검증](references/rust-verification.md)에서 기존 기록을 대조하고 허용된 Cargo 검사를 선택합니다. 컴파일·테스트 성공과 wiki 형상 미검증·운영 인수를 구분합니다.
+
 ## ③ 이슈 · wiki · PR 대조
 
 대상 프로젝트에 `.bab/milestones.json`이 있으면 [마일스톤 대조 규약](../milestone/references/protocol.md#issues와-audit에서-소비)을 적용합니다.

@@ -911,9 +911,11 @@ The code path extension selects the implementation language.
 `.js`, `.mjs`, `.cjs`, and `.jsx` select JavaScript. `.ts`, `.mts`, `.cts`, and `.tsx` select TypeScript.
 `.rs` selects Rust. The checker compares supported top-level functions and structs, parameters, return types, fields, and direct calls.
 Generics, lifetimes, where clauses, and nested comments use a Rust-specific token reader.
-Unsupported Rust syntax produces `unsupported-syntax`. This includes impl, traits, enums, tuple structs, macros, and conditional attributes.
+
+The reader also supports external mod declarations, grouped use, non-generic inherent impl methods, and receivers with known explicit types. Unsupported Rust syntax produces `unsupported-syntax`. This includes trait or generic impl blocks, traits, enums, tuple structs, macros, and conditional attributes.
 The checker does not compile Rust or verify behavior. Read the [Rust contract](../wiki/feature/drift-language-support.md#rust-지원-범위) for the exact boundary.
 A feature implemented only by skill documents uses `code: []` and keeps links to its composing skills.
+
 Other extensions and extensionless paths have an unknown language.
 Normalize code fence aliases, letter case, and surrounding whitespace before comparison.
 An unlabeled fence inherits a language only when every code path has the same known language.
@@ -984,6 +986,10 @@ For changes that affect operations, link the target environment and version, pos
 For important contract, storage, permission, or shared-structure decisions, record actual alternatives, the choice, accepted drawbacks, and review conditions in the existing Why and How. Separate facts from assumptions and unmeasured claims. Explain constraints when only one option is viable. Link current constraints and review conditions in wiki policies. A review condition triggers a proposal, not an automatic policy or code change. Small local edits need no separate design document or approval.
 
 [Design decision procedure](../plugins/bab/skills/wiki/references/design-decisions.md)
+
+### Native Rust checks
+
+For native Cargo fmt, clippy, and test checks, use the [Rust execution procedure](../plugins/bab/skills/audit/references/rust-verification.md). Invoke it explicitly with existing tools and a lockfile. It does not install tools or download dependencies. Cargo success does not clear unverified wiki relationships or establish operational acceptance.
 
 ## Spec queue
 

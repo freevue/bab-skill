@@ -132,6 +132,8 @@ flowchart TD
 
 자연어 스킬의 판단을 바꾸면 [스킬 판단 평가](../audit/references/skill-evaluation.md)에서 관련 고정 사례를 선택합니다. 정적·회귀 성공과 별도로 실제 응답과 반복 차이를 확인합니다.
 
+Rust 실제 실행이 필요하면 [Rust 검증](../audit/references/rust-verification.md)에서 기존 기록을 대조하고 허용된 Cargo 검사를 선택합니다. 컴파일·테스트 성공과 wiki 형상 미검증·운영 인수를 구분합니다.
+
 ### 5. 검증
 
 아래 로컬 검증을 충족하면 PR 단계로 갑니다. 계획에서 기존 CI가 담당하는 항목은 대기로 남기고 6단계에서 확인합니다.

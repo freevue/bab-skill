@@ -15,7 +15,8 @@ export function syntaxFor(path, type) {
   return {
     extract: (text, { exportedOnly = true } = {}) => new Map([...records(text)]
       .filter(([, record]) => !exportedOnly || record.public).map(([name, record]) => [name, record.signature])),
-    call: (text) => [...records(text).values()][0],
+    call: (text) => [...records(text).values()][0] ??
+      [...records(`impl WikiReceiver { ${text.replace(/;$/, '')}; }`).values()][0],
     fields: (text) => [...records(text).values()][0]?.fields ?? [],
     normalize: (text) => rustTokens.text(tokenizeRust(text ?? '').tokens),
   }

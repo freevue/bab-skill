@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { mkdirSync, mkdtempSync, writeFileSync, rmSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync, rmSync } from 'node:fs'
 import { join } from 'node:path'
 import { spawnSync } from 'node:child_process'
 import { readRust } from '../plugins/bab/ci/drift/rust.mjs'
 import { readUnitUsage } from '../plugins/bab/ci/drift/usage.mjs'
+import { fixture } from './helpers/drift-fixture.mjs'
 
 const script = new URL('../plugins/bab/skills/audit/scripts/rust-check.mjs', import.meta.url).pathname
 const project = (context, { lock = true, fail = '', tools = true } = {}) => {
@@ -45,6 +46,32 @@ test('FT-rust-native-02: 불명 수신자·trait·매크로는 미검증을 유�
   assert.ok(readRust('fn app() { value.get(); }').featureError)
   assert.ok(readRust('impl View for Counter { fn get(&self) {} }').error)
   assert.ok(readRust('fn app() { println!("sample"); }').featureError)
+  assert.ok(readRust('fn app<Value>(value: Value) { value.get(); }').featureError)
+  assert.ok(readRust('struct Counter; fn app(value: Counter) { let value = 1; value.get(); }').featureError)
+  assert.ok(readRust('struct Counter; fn app<Counter>(value: Counter) { value.get(); }').featureError)
+})
+
+test('FT-rust-native-01: 메서드 형상의 일치·불일치를 실제 CLI가 판정한다', (context) => {
+  const sample = fixture(context)
+  const signature = 'impl Counter { pub fn get(&self) -> i32 { self.value } }'
+  sample.add({ name: 'Counter::get', extension: 'rs', tag: 'rust', code: ['src/model.rs'],
+    signature, source: `struct Counter { value: i32 } ${signature}`, parameters: [['self', '&Self']], returnType: 'i32' })
+  const result = sample.check()
+  assert.equal(result.status, 0, `${result.stdout}${result.stderr}`)
+  sample.write('src/model.rs', `struct Counter { value: i32 } ${signature.replace('-> i32', '-> u32')}`)
+  const changed = sample.check()
+  assert.equal(changed.status, 1, changed.stdout)
+  assert.ok(JSON.parse(changed.stdout).items.some((entry) => entry.kind === '시그니처 불일치'))
+})
+
+test('FT-rust-native-06: 실제 Cargo fixture의 매크로 형상은 계속 미검증이다', (context) => {
+  const sample = fixture(context)
+  const source = readFileSync(new URL('./fixtures/rust-native/src/lib.rs', import.meta.url), 'utf8')
+  sample.add({ extension: 'rs', tag: 'rust', source, signature: 'pub fn sample(value: i32) -> i32',
+    parameters: [['value', 'i32']], returnType: 'i32' })
+  const result = sample.check()
+  assert.equal(result.status, 4, `${result.stdout}${result.stderr}`)
+  assert.equal(JSON.parse(result.stdout).unverified[0].reason, 'unsupported-syntax')
 })
 
 test('FT-rust-native-03: 세 Cargo 검사와 도구·locked·offline 조건을 보존한다', (context) => {

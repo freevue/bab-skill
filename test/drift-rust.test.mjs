@@ -76,7 +76,7 @@ for (const [label, edits, kind] of [
   })
 }
 
-for (const source of ['pub struct Tuple(pub String);', 'impl Record { pub fn sample() {} }', '#[cfg(test)] pub fn sample() {}',
+for (const source of ['pub struct Tuple(pub String);', 'impl View for Record { pub fn sample() {} }', '#[cfg(test)] pub fn sample() {}',
   'pub fn sample((value, other): (String, String)) {}', 'pub enum Record { Value }', 'pub mod nested { pub fn sample() {} }',
   'macro_rules! sample { () => {} }', '/* unclosed', 'pub fn sample() {', `${rust.source} ${rust.source}`]) {
   test(`FT-drift-language-24 UT-readRust-02 UT-syntaxFor-02: 지원 밖 문법은 미검증 ${source}`, (context) => {

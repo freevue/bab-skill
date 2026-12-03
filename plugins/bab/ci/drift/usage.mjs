@@ -10,8 +10,8 @@ const candidates = (path) => {
     .flatMap((extension) => [`${base}${extension}`, `${base}/index${extension}`])])
 }
 
-const rustCandidates = (path, reference) => {
-  const segments = reference.split('::').slice(0, -1)
+const rustCandidates = (path, reference, name) => {
+  const segments = reference.split('::').slice(0, -name.split('::').length)
   const normalized = posix.normalize(path)
   if (!normalized.startsWith('src/')) return new Set()
   let module = normalized.slice(4).replace(/\.rs$/, '').split('/')
@@ -50,9 +50,9 @@ export function readUnitUsage(path, text, units, usedNames) {
       resolved = true
     }
     if (rust) {
-      for (const reference of references.filter((value) => value.split('::').at(-1) === name)) {
+      for (const reference of references.filter((value) => value === name || value.endsWith(`::${name}`))) {
         if (!reference.includes('::')) continue
-        const targets = rustCandidates(path, reference)
+        const targets = rustCandidates(path, reference, name)
         if (paths.some((value) => targets.has(value))) { used.add(unit.name); resolved = true }
       }
     } else {

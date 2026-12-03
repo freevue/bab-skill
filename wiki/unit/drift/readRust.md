@@ -31,11 +31,12 @@ export function readRust(text)
 3. 함수 선언·매개변수·반환형과 구조체 선언·필드를 정규화합니다.
 4. 함수 본문의 내부 선언은 공개 선언에서 제외합니다.
 5. 지원 밖 항목·패턴·중복 이름과 닫히지 않은 구분자는 error로 반환합니다.
-6. 직접 호출 이름과 references의 전체 경로·별칭을 모읍니다. 부정 연산·필드 읽기는 허용하며 매크로·메서드·간접 호출은 featureError입니다.
+6. 직접 호출 이름과 references의 전체 경로·별칭을 모읍니다. 부정 연산·필드 읽기는 허용하며 매크로·수신자 타입 미확정 메서드·간접 호출은 featureError입니다.
 
 입출력 레코드와 지원 범위는 [기능 계약](../../feature/drift-language-support.md#rust-지원-범위)을 따릅니다.
 Rust 판독 결과의 functions·types는 이름을 키로 한 Map입니다. 각 값은 signature·public과 params·returnType 또는 fields를 담습니다.
-usedNames는 직접 호출 이름의 Set입니다. tokenizeRust는 value·start·end 토큰 배열과 error를 반환합니다.
+
+usedNames는 직접 호출의 마지막 이름과 소유타입::메서드 이름의 Set입니다. references는 별칭을 푼 전체 경로의 Set입니다. tokenizeRust는 value·start·end 토큰 배열과 error를 반환합니다.
 syntaxFor는 extract·call·fields 함수를 반환합니다.
 
 비제네릭 inherent impl의 메서드는 소유타입::메서드로 식별합니다. self·&self·&mut self를 매개변수로 읽습니다. 외부 mod 선언과 그룹 use를 읽되 trait impl·inline mod·매크로 확장은 미검증입니다.

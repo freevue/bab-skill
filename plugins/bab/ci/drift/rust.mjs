@@ -1,5 +1,6 @@
 import { tokenizeRust, rustTokens } from './rust-scan.mjs'
 import { rustParts } from './rust-parts.mjs'
+import { rustItems } from './rust-items.mjs'
 
 /** 지원하는 최상위 Rust 선언과 호출 관계를 읽습니다. @see wiki/unit/drift/readRust.md */
 export function readRust(text) {
@@ -22,6 +23,17 @@ export function readRust(text) {
         if (/^"/.test(tokens[keyword]?.value ?? '')) keyword += 1
       }
       const value = tokens[keyword]?.value
+      if (value === 'mod' && tokens[keyword + 2]?.value === ';') { cursor = keyword + 3; continue }
+      if (value === 'impl') {
+        const parsed = rustItems.implementation(tokens, keyword)
+        for (const record of parsed.records) {
+          if (result.functions.has(record.name)) throw new Error(`중복 선언: ${record.name}`)
+          result.functions.set(record.name, record)
+          bodies.push(record)
+        }
+        cursor = parsed.last + 1
+        continue
+      }
       if (value === 'fn' || value === 'struct') {
         const record = value === 'fn' ? rustParts.function(tokens, start, keyword) : rustParts.struct(tokens, keyword)
         const records = value === 'fn' ? result.functions : result.types
@@ -32,15 +44,13 @@ export function readRust(text) {
         continue
       }
       if (['use', 'const', 'static'].includes(tokens[start]?.value)) {
-        const finish = rustParts.boundary(tokens, start + 1)
+        const finish = tokens[start].value === 'use'
+          ? tokens.findIndex((token, index) => index > start && token.value === ';') : rustParts.boundary(tokens, start + 1)
         if (tokens[finish]?.value !== ';') throw new Error('지원 밖 항목 초기화')
         if (tokens[start].value === 'use') {
-          const pieces = tokens.slice(start + 1, finish).map((token) => token.value)
-          if (pieces.some((piece) => ['{', '*'].includes(piece))) result.featureError = '그룹·glob use는 지원 밖입니다'
-          const alias = pieces.indexOf('as')
-          const address = pieces.slice(0, alias < 0 ? pieces.length : alias).join('')
-          const local = alias > 0 ? pieces[alias + 1] : pieces.at(-1)
-          if (local) aliases.set(local, address)
+          try {
+            for (const [local, address] of rustItems.imports(tokens.slice(start + 1, finish))) aliases.set(local, address)
+          } catch (cause) { result.featureError = cause.message }
         }
         cursor = finish + 1
         continue
@@ -48,10 +58,17 @@ export function readRust(text) {
       throw new Error(`지원 밖 최상위 항목: ${tokens[start]?.value ?? '(없음)'}`)
     }
     for (const record of bodies) {
-      const uses = rustParts.uses(record.body, record.params)
+      const params = record.params.map((parameter) => ({ ...parameter, type: parameter.type.replace(/\bSelf\b/g, record.owner ?? 'Self') }))
+      const knownTypes = new Set([...result.types.keys(), ...aliases.keys()].filter((name) => !record.genericNames.includes(name)))
+      const uses = rustParts.uses(record.body, params, knownTypes)
       if (uses.error) result.featureError = uses.error
-      for (const name of uses.names) result.usedNames.add((aliases.get(name) ?? name).split('::').at(-1))
-      for (const reference of uses.references) result.references.add(aliases.get(reference) ?? reference)
+      for (const reference of uses.references) {
+        const [first, ...rest] = reference.split('::')
+        const resolved = [aliases.get(first) ?? first, ...rest].join('::')
+        result.references.add(resolved)
+        result.usedNames.add(resolved.split('::').at(-1))
+        if (resolved.includes('::')) result.usedNames.add(resolved.split('::').slice(-2).join('::'))
+      }
     }
   } catch (cause) { result.error = cause.message }
   return result
