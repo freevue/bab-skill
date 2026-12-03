@@ -145,3 +145,7 @@ type: log
 ## [2026-12-04] spec | #40 | 운영 확인과 복구 인계
 
 - [정책](policy/operational-handoff.md)과 [기능](feature/operational-handoff.md)에 적용·환경·확인·복구와 구현·운영 인수의 분리 기준을 기록했습니다.
+
+## [2026-12-04] spec | #41 | 설계 결정 기록
+
+- [정책](policy/design-decisions.md)과 [기능](feature/design-decision-recording.md)에 적용·대안·가정·현재 제약과 재검토 기준을 기록했습니다.

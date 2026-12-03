@@ -9,6 +9,8 @@ type: index
 
 ## 정책
 
+- [설계 판단의 근거](policy/design-decisions.md)
+
 - [운영 인계](policy/operational-handoff.md)
 
 - [스킬 판단 평가](policy/skill-evaluation.md)
@@ -35,6 +37,8 @@ type: index
 | [언어별 형상 검사](policy/drift-language-support.md) | 언어 판정·미검증·종료·이슈 보존 |
 
 ## 기능
+
+- [설계 결정 기록](feature/design-decision-recording.md)
 
 - [운영 확인과 복구 인계](feature/operational-handoff.md)
 
