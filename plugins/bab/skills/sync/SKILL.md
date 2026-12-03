@@ -70,6 +70,9 @@ GH_REPO=<OWNER/REPO> node <이 스킬 폴더>/scripts/claim.mjs release <선점 
 핫픽스는 영향 범위를 선택하고 전체 확대 조건을 적용합니다. 일반 sync는 기존 검증 범위를 유지합니다.
 두 모드 모두 실제 실행 기록을 audit에 전달합니다. 입력·실행 조건이 같은 유효한 성공 결과는 재사용합니다.
 
+관련 위험이 있으면 [위험별 완료 기준](../wiki/references/risk-based-acceptance.md#syncaudit에서-검증)과 실제 검사 범위를 대조합니다.
+기존 전체 검사가 증명하지 않은 보안·성능·복구 기준은 미검증으로 남깁니다. 도구 설치나 부하·복구 실행 권한을 넓히지 않습니다.
+
 ## 절차
 
 ```mermaid
