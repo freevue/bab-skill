@@ -32,6 +32,8 @@ test('확정 이슈의 결정과 우선순위를 유지하고 검사 결과만 �
 test('구버전 이슈를 처음 갱신해도 사람이 작성한 본문을 보존한다', () => {
   const body = [
     `<!-- bab-drift: ${target} -->`,
+    '# Type',
+    '드리프트',
     '# 무엇을',
     '| 종류 | 내용 |',
     '| --- | --- |',
@@ -41,6 +43,7 @@ test('구버전 이슈를 처음 갱신해도 사람이 작성한 본문을 보�
   ].join('\n')
   const [action] = planActions(current, [issue(body, 'status:in-progress')])
   assert.ok(action.body.includes(body))
+  assert.match(action.body, /# Type\n드리프트/)
   assert.match(action.body, /새 검사 결과/)
   assert.equal(planActions(current, [issue(action.body, 'status:in-progress')])[0].type, 'keep')
 })

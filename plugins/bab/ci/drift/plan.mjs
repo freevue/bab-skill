@@ -30,7 +30,7 @@ export function buildBody(target, items) {
     `<!-- bab-drift: ${target} -->`,
     '# Type',
     '',
-    '드리프트',
+    '버그',
     '',
     '# Why',
     '',

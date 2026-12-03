@@ -9,7 +9,7 @@ const largePages = () => {
     milestone: { number: 3, description: '목표'.repeat(800) },
   }))
   entries[0] = { ...entries[0], milestone: { number: 2 }, pull_request: { url: 'https://example.com/pull/1' } }
-  entries[149] = { ...entries[149], milestone: { number: 2 }, labels: [{ name: 'P2' }] }
+  entries[149] = { ...entries[149], milestone: { number: 2 }, labels: [{ name: 'status:decided' }, { name: 'P2' }] }
   assert.ok(Buffer.byteLength(entries.map(({ body }) => body).join('')) > 1024 * 1024)
   return [entries.slice(0, 100), entries.slice(100)]
 }

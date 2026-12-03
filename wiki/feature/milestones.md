@@ -1,7 +1,7 @@
 ---
 name: milestones
 type: feature
-issues: [30, 31]
+issues: [30, 31, 44]
 code: [plugins/bab/skills/milestone/scripts/read-config.mjs, plugins/bab/skills/milestone/scripts/read-milestones.mjs, plugins/bab/skills/sync/scripts/queue-next.mjs, plugins/bab/skills/sync/scripts/list-issues.mjs]
 ---
 
@@ -17,6 +17,7 @@ code: [plugins/bab/skills/milestone/scripts/read-config.mjs, plugins/bab/skills/
 | [inspectMilestones](../unit/milestone/inspectMilestones.md) | 대상 저장소와 현재 원격 목표 확인 |
 | [pickNext](../unit/sync/pickNext.md) | 현재 후보 선택과 전체 저장소 충돌 보호 |
 | [listIssues](../unit/sync/listIssues.md) | 큰 응답을 이슈별로 읽고 전체 페이지 성공 확인 |
+| [maskMarkdownExamples](../unit/inspection/maskMarkdownExamples.md) | 예시와 주석의 Wiki 경로를 제외합니다 |
 | [readWikiPaths](../unit/sync/readWikiPaths.md) | 이슈의 wiki 경로 수집 |
 | [priorityRank](../unit/sync/priorityRank.md) | 중요도 순위 계산 |
 | [parseArgs](../unit/sync/parseArgs.md) | 기존 큐 옵션 읽기 |

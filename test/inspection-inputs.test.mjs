@@ -8,7 +8,7 @@ import { checkUndocumentedExports } from '../plugins/bab/ci/drift/detect.mjs'
 import { extractDeclarations } from '../plugins/bab/ci/drift/source.mjs'
 import { extractUsedNames } from '../plugins/bab/ci/drift/relations.mjs'
 import { readRust } from '../plugins/bab/ci/drift/rust.mjs'
-import { checkWiki } from '../plugins/bab/skills/audit/scripts/wiki-check.mjs'
+import { checkWiki, readPage } from '../plugins/bab/skills/audit/scripts/wiki-check.mjs'
 import { buildBody } from '../plugins/bab/ci/drift/plan.mjs'
 
 const labels = (...names) => names.map((name) => ({ name }))
@@ -47,6 +47,8 @@ test('FT-inspection-04: 예시의 제목과 TC는 실제 wiki 구조가 아니�
     writeFileSync(join(folder, 'index.md'), '## 유닛\n[예시](unit/demo.md)')
     writeFileSync(join(folder, 'unit/demo.md'), '---\nname: demo\ntype: unit\n---\n~~~md\n## 시그니처\n## 내부 로직\n## 사용법\n## 사용처\n## TC\n~~~')
     assert.equal(checkWiki(folder).filter(({ kind }) => kind === 'section').length, 5)
+    writeFileSync(join(folder, 'unit/demo.md'), '## TC\n| UT-demo-01 | 실제 |\n~~~md\n| UT-demo-01 | 예시 |\n~~~\n<!--\n| UT-demo-01 | 주석 |\n-->')
+    assert.deepEqual(readPage(folder)(join(folder, 'unit/demo.md')).tcIds, ['UT-demo-01'])
   } finally { rmSync(folder, { recursive: true }) }
 })
 
@@ -64,6 +66,10 @@ test('FT-inspection-06: 정규 경로·앵커로 보호하고 wiki 밖 후보를
   assert.equal(result.next.number, 3)
   assert.equal(result.skipped.length, 2)
   assert.throws(() => pickNext({ decided, inProgress: [issue(4, 'wiki/../../outside.md', 'status:in-progress', 'blocked')] }))
+  assert.throws(() => pickNext({ decided, inProgress: [issue(4, '', 'status:in-progress', 'blocked')] }))
+  for (const path of ['https://example.com/wiki/a.md', '/wiki/a.md', '../wiki/a.md']) {
+    assert.throws(() => readWikiPaths(`# Wiki\n${path}`))
+  }
 })
 
 test('FT-inspection-07: Rust 부정·필드는 허용하고 메서드·매크로는 구별한다', () => {

@@ -14,6 +14,7 @@ code: [plugins/bab/skills/audit/scripts/markdown.mjs, plugins/bab/ci/drift/usage
 | 유닛 | 역할 |
 | --- | --- |
 | [maskMarkdownExamples](../unit/inspection/maskMarkdownExamples.md) | 예시와 주석을 판정에서 제외합니다 |
+| [readRust](../unit/drift/readRust.md) | Rust 호출의 전체 경로와 별칭을 읽습니다 |
 | [readUnitUsage](../unit/inspection/readUnitUsage.md) | 소스 위치가 확인되는 유닛과 미검증을 구분합니다 |
 
 ## 흐름
@@ -46,3 +47,5 @@ code: [plugins/bab/skills/audit/scripts/markdown.mjs, plugins/bab/ci/drift/usage
 | FT-inspection-07 | Rust 부정·필드·매크로·메서드 | 기능 검사 | 부정·필드 허용, 나머지 미검증 |
 | FT-inspection-08 | 다른 모듈의 동명 호출 | 기능 검사 | 이름만으로 통과시키지 않음 |
 | FT-inspection-09 | 새 감시 이슈와 기존 종류 | 생성·갱신 | 새 Type 버그, 이력 보존 |
+
+[검증 기록](../../docs/verification/inspection-inputs.md)에 실패 반례, 통과 결과와 검증 범위를 남깁니다.

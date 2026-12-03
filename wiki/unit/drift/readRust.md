@@ -48,6 +48,7 @@ readRust(text)
 
 | 위치 | 용도 |
 | --- | --- |
+| [검사 입력 보정](../../feature/inspection-inputs.md) | 호출 원본 경로와 별칭을 제공합니다 |
 | [언어별 드리프트 검사](../../feature/drift-language-support.md) | Rust 판독과 언어별 대조 |
 
 ## TC
