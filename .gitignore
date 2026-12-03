@@ -3,3 +3,4 @@ node_modules/
 /.bab-test-*/
 
 /test/fixtures/rust-native/target/
+/artifacts/bab-v3.1.0-candidate.zip

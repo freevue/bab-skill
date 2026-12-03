@@ -1,0 +1,163 @@
+{
+  "at": "2026-12-03T23:54:11.484Z",
+  "shapes": [
+    {
+      "name": "for",
+      "source": "struct Counter; struct Other; fn app(value: &Counter, others: &[Other], other: Option<Other>) { for value in others { value.get(); } }",
+      "error": null,
+      "featureError": "수신자 타입을 확정하지 못한 메서드는 지원 밖입니다",
+      "references": []
+    },
+    {
+      "name": "if-let",
+      "source": "struct Counter; struct Other; fn app(value: &Counter, others: &[Other], other: Option<Other>) { if let Some(value) = other { value.get(); } }",
+      "error": null,
+      "featureError": "패턴 바인딩 관계는 지원 밖입니다",
+      "references": [
+        "Some",
+        "Counter::get"
+      ]
+    },
+    {
+      "name": "match",
+      "source": "struct Counter; struct Other; fn app(value: &Counter, others: &[Other], other: Option<Other>) { match other { Some(value) => value.get(), _ => 0 } }",
+      "error": null,
+      "featureError": "closure·match·중첩 함수의 바인딩 범위는 지원 밖입니다",
+      "references": [
+        "Some",
+        "Counter::get"
+      ]
+    },
+    {
+      "name": "closure",
+      "source": "struct Counter; struct Other; fn app(value: &Counter, others: &[Other], other: Option<Other>) { let call = |value: &Other| value.get(); }",
+      "error": null,
+      "featureError": "closure·match·중첩 함수의 바인딩 범위는 지원 밖입니다",
+      "references": [
+        "Counter::get"
+      ]
+    },
+    {
+      "name": "borrowed-closure",
+      "source": "struct Counter; struct Other; fn app(value: &Counter, others: &[Other], other: Option<Other>) { let call = &|value: &Other| value.get(); }",
+      "error": null,
+      "featureError": "closure·match·중첩 함수의 바인딩 범위는 지원 밖입니다",
+      "references": [
+        "Counter::get"
+      ]
+    },
+    {
+      "name": "break-closure",
+      "source": "struct Counter; struct Other; fn app(value: &Counter, others: &[Other], other: Option<Other>) { let call = loop { break |value: &Other| value.get(); }; }",
+      "error": null,
+      "featureError": "closure·match·중첩 함수의 바인딩 범위는 지원 밖입니다",
+      "references": [
+        "Counter::get"
+      ]
+    },
+    {
+      "name": "nested-function",
+      "source": "struct Counter; struct Other; fn app(value: &Counter, others: &[Other], other: Option<Other>) { fn nested(value: &Other) { value.get(); } }",
+      "error": null,
+      "featureError": "closure·match·중첩 함수의 바인딩 범위는 지원 밖입니다",
+      "references": [
+        "Counter::get"
+      ]
+    },
+    {
+      "name": "tuple-let",
+      "source": "struct Counter; struct Other; fn app(value: &Counter, others: &[Other], other: Option<Other>) { let (value, count) = other; value.get(); }",
+      "error": null,
+      "featureError": "패턴 바인딩 관계는 지원 밖입니다",
+      "references": [
+        "let",
+        "Counter::get"
+      ]
+    }
+  ],
+  "environment": {
+    "parentValue": "1",
+    "childRecords": [
+      {
+        "command": "cargo",
+        "args": [
+          "--version"
+        ],
+        "exitCode": 0,
+        "stdout": "auto=0 args=--version\n",
+        "stderr": ""
+      },
+      {
+        "command": "rustc",
+        "args": [
+          "--version"
+        ],
+        "exitCode": 0,
+        "stdout": "auto=0 args=--version\n",
+        "stderr": ""
+      },
+      {
+        "command": "cargo",
+        "args": [
+          "fmt",
+          "--version"
+        ],
+        "exitCode": 0,
+        "stdout": "auto=0 args=fmt --version\n",
+        "stderr": ""
+      },
+      {
+        "command": "cargo",
+        "args": [
+          "clippy",
+          "--version"
+        ],
+        "exitCode": 0,
+        "stdout": "auto=0 args=clippy --version\n",
+        "stderr": ""
+      },
+      {
+        "command": "cargo",
+        "args": [
+          "fmt",
+          "--all",
+          "--",
+          "--check"
+        ],
+        "exitCode": 0,
+        "stdout": "auto=0 args=fmt --all -- --check\n",
+        "stderr": ""
+      },
+      {
+        "command": "cargo",
+        "args": [
+          "clippy",
+          "--workspace",
+          "--all-targets",
+          "--locked",
+          "--offline",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "exitCode": 0,
+        "stdout": "auto=0 args=clippy --workspace --all-targets --locked --offline -- -D warnings\n",
+        "stderr": ""
+      },
+      {
+        "command": "cargo",
+        "args": [
+          "test",
+          "--workspace",
+          "--locked",
+          "--offline"
+        ],
+        "exitCode": 0,
+        "stdout": "auto=0 args=test --workspace --locked --offline\n",
+        "stderr": ""
+      }
+    ],
+    "exitCode": 0,
+    "status": "pass"
+  }
+}

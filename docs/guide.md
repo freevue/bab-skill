@@ -94,6 +94,8 @@ Read the differences, then apply the changes that you need.
 
 ### Compatibility and versions
 
+v3.1.0 is an unpublished candidate with additional features and inspection fixes. Read the [release preparation](releases/v3.1.0.md) for scope, checks, update steps, and recovery. Existing skill names, statuses, wiki types, and existing inspection status codes remain unchanged.
+
 v3.0.0 removes `bab:simple-english`. Korean specs and wiki pages use the [Korean writing rules](../plugins/bab/skills/wiki/references/writing-rules.md).
 Callers of the removed skill must use the Korean documentation workflow. Read the [v3.0.0 release notes](releases/v3.0.0.md) for the changes and verification scope.
 Milestone management, Rust inspection, drift status codes, and JSON contracts keep the v2.1.0 behavior.
@@ -1282,6 +1284,7 @@ Caller workflows in other repositories refer to the latest tag.
 | v2.0.1 | Repository inspection cleanup | Pins regression test discovery and checks plugin and workflow version references. Plugin behavior and public contracts do not change. |
 | v2.1.0 | Optional milestones | Groups existing specs by goal and connects spec, sync, and issues to the current goal. Preserves existing decisions and workflows before adoption. |
 | v3.0.0 | Public skill and document inspection | Removes `bab:simple-english`, uses Korean writing rules in spec, wiki, sync, and audit, and reports new prose findings on PRs. |
+| v3.1.0 candidate | Acceptance and Rust checks | Adds baselines, risk and independent acceptance, repeated evaluation, operational and design records, input fixes, and Cargo checks. Not published. |
 
 If a repository uses v0.6.0, update it to v0.6.1 or later.
 Version v0.6.0 has a bug with fields separated by newlines.
