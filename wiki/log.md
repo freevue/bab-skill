@@ -112,3 +112,9 @@ type: log
 - [diffProse](unit/prose/diffProse.md)에 새 위반의 비교 키, 중복과 파일 경계를 정의했습니다.
 - [한글 문서 정책](policy/document-writing.md)에 기존 위반과 실행 오류의 처리 기준을 연결했습니다.
 - 내용이 같은 문서의 재검사와 코드 울타리 판독의 반복 복사를 제거했습니다.
+
+## [2026-12-03] spec | #37 | 위험별 완료 기준
+
+- [정책](policy/risk-based-acceptance.md)에 관련 위험 선택·목표·측정 조건·미정·가상값·실행 근거의 경계를 기록했습니다.
+- [기능](feature/risk-based-acceptance.md)에 spec·wiki·sync·audit의 흐름과 FT-risk-01~08을 정의했습니다.
+- [검증 범위](policy/verification-scope.md)에 전체 검사 성공과 위험 기준의 충족을 구분하는 규칙을 연결했습니다.

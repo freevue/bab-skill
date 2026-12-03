@@ -9,6 +9,8 @@ type: index
 
 ## 정책
 
+- [위험별 완료 기준](policy/risk-based-acceptance.md)
+
 | 페이지 | 설명 |
 | --- | --- |
 | [검증 범위](policy/verification-scope.md) | 핫픽스 검증 선택·전체 확대·결과 재사용 |
@@ -21,6 +23,8 @@ type: index
 | [언어별 형상 검사](policy/drift-language-support.md) | 언어 판정·미검증·종료·이슈 보존 |
 
 ## 기능
+
+- [위험별 완료 기준 작성](feature/risk-based-acceptance.md)
 
 | 페이지 | 설명 |
 | --- | --- |

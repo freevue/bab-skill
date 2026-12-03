@@ -1,7 +1,7 @@
 ---
 name: verification-scope
 type: policy
-issues: [22]
+issues: [22, 37]
 code: []
 ---
 
@@ -30,6 +30,8 @@ code: []
 | POL-verification-14 | 직접 실행·재사용·대기·미검증을 구분하고 명령·범위·TC·입력 식별·환경·종료 코드·근거를 남깁니다. 민감정보 원문은 공개하지 않습니다 | #22 |
 | POL-verification-15 | 로컬 재사용은 현재 PR 커밋의 필수 CI를 대신하지 않습니다. 핫픽스 전용 우회, no-spec 예외와 새로운 승인 단계를 추가하지 않습니다 | #22 |
 
+| POL-verification-16 | 보안·성능·복구 위험이 있으면 합의한 품질 목표와 측정 조건을 완료 기준에 연결합니다. 기존 전체 성공이 증명하지 않은 기준은 미검증입니다 | #37 |
+
 공통 기준과 검증 기록의 형식은 [검증 계획과 실행 근거](../../plugins/bab/skills/sync/references/verification.md)에 있습니다.
 
 ## 적용 기능
@@ -37,3 +39,5 @@ code: []
 | 기능 | 적용 규칙 |
 | --- | --- |
 | [핫픽스 검증](../feature/hotfix-verification.md) | POL-verification-01~15 |
+
+| [위험별 완료 기준 작성](../feature/risk-based-acceptance.md) | POL-verification-16 |
