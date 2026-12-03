@@ -36,3 +36,5 @@ code: []
 | FT-operations-03 | 비가역 데이터 변경 | 인계 작성 | 제한과 합의한 복구·후속 조치, 미정 질문 |
 | FT-operations-04 | 배포 전 또는 권한·근거 없음 | audit | 구현 통과와 운영 대기·미검증 분리 |
 | FT-operations-05 | 과거·다른 배포 성공 | 현재 인수 판단 | 현재 근거로 대체하지 않음 |
+
+[완료 기준 대조](../../docs/verification/quality-completion.md)에 실제 적용과 증명 범위를 기록했습니다.

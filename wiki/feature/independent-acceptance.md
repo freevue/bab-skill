@@ -36,3 +36,5 @@ code: []
 | FT-independent-03 | 출처 없거나 충돌한 기대값과 검토자 동의 | 인수 판단 | 미정·미검증, 완료 선언 없음 |
 | FT-independent-04 | 구현·테스트를 이미 읽음 | 독립성 기록 | 먼저 본 자료와 한계 공개 |
 | FT-independent-05 | 유효한 기존 실행과 새 반례 | 검증 계획 | 기존 결과 재사용, 새 반례만 추가 |
+
+[완료 기준 대조](../../docs/verification/quality-completion.md)에 실제 적용과 증명 범위를 기록했습니다.

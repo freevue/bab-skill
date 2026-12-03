@@ -36,3 +36,5 @@ code: []
 | FT-decision-03 | 대안 하나·미측정 성능 | 기록 | 제한 근거, 가정·미검증 표시 |
 | FT-decision-04 | 기록 대상 설계의 근거 누락 | audit | 누락과 영향 보고, 임의 결정 없음 |
 | FT-decision-05 | 재검토 조건 충족 | 후속 판단 | 기존 근거와 바뀐 조건으로 제안, 자동 변경 없음 |
+
+[완료 기준 대조](../../docs/verification/quality-completion.md)에 실제 적용과 증명 범위를 기록했습니다.

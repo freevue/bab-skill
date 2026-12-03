@@ -136,7 +136,7 @@ node .bab-test-update-20261204/forward-38/runner.mjs before
 
 첫 실행의 종료 코드는 1입니다.
 기존 TC 성공만으로 소유권 계약을 완료 처리할 수 없음을 실제 fixture에서 관측했습니다.
-원본 로그는 [before.json](../../.bab-test-update-20261204/forward-38/before.json)입니다.
+원본 로그는 [before.json](evidence/independent-before.json)입니다.
 로그에는 사례별 입력·기대값·실제값과 소스 내용이 포함됩니다.
 
 보정 전 소스 SHA-256은 `944ac63019c4b211fe562f026034012ecd1e1a9febf1de9b07a7fdf218caa5a4`입니다.
@@ -185,7 +185,7 @@ node .bab-test-update-20261204/forward-38/runner.mjs after
 보정 후 종료 코드는 0입니다.
 소스 SHA-256은 `d39c456c51b02954eaf16b09feacbb651dbbf0f80fde72b355336856a075db6c`입니다.
 runner와 사례 입력의 해시는 첫 실행과 같습니다.
-원본 로그는 [after.json](../../.bab-test-update-20261204/forward-38/after.json)입니다.
+원본 로그는 [after.json](evidence/independent-after.json)입니다.
 이 결과는 격리된 Node 함수 fixture의 관측입니다.
 실제 HTTP 계층, 인증 공급자, 제품 구현, 운영 데이터와 배포 환경은 검증하지 않았습니다.
 

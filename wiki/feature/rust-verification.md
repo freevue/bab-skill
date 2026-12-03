@@ -38,3 +38,5 @@ code: [plugins/bab/skills/audit/scripts/rust-check.mjs]
 | FT-rust-native-04 | 도구·lockfile 부재 또는 잘못된 경로 | 실행 검사 | incomplete 4 또는 오류 2 |
 | FT-rust-native-05 | fmt·clippy·test 실패 | 실행 검사 | fail 1, 실패를 성공으로 바꾸지 않음 |
 | FT-rust-native-06 | Cargo 통과와 형상 미검증 | 합산 보고 | 서로 다른 결과를 보존 |
+
+[실행 기록](../../docs/verification/rust-extension.md)에 실제 도구와 형상 검사의 결과를 구분했습니다.
