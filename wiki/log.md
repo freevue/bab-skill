@@ -129,3 +129,7 @@ type: log
 
 - [정책](policy/inspection-inputs.md)과 [기능](feature/inspection-inputs.md)에 판독 경계와 반례 TC를 정의했습니다.
 - 공용 Markdown·사용 관계 유닛과 기존 중요도·공개 문서·Rust·큐 계약을 보정했습니다.
+
+## [2026-12-04] spec | #46 | 업데이트 후보 준비
+
+- [정책](policy/release-preparation.md)과 [기능](feature/release-preparation.md)에 통합·버전·게시 전 확인 기준을 기록했습니다.
