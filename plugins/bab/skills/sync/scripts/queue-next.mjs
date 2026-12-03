@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 import { execFileSync } from 'node:child_process'
 import { pathToFileURL } from 'node:url'
+import { posix } from 'node:path'
+import { maskMarkdownExamples } from '../../audit/scripts/markdown.mjs'
 import { inspectMilestones } from '../../milestone/scripts/read-milestones.mjs'
 import { listIssues } from './list-issues.mjs'
 
@@ -14,10 +16,18 @@ const isBlocked = (issue) => labelNames(issue).includes(BLOCKED_LABEL)
 
 /** 이슈의 Wiki 경로를 모읍니다. @see wiki/unit/sync/readWikiPaths.md */
 export function readWikiPaths(body) {
-  const section = (body ?? '').split(/^#{1,3}\s*(?:Wiki|관련 wiki)\s*$/im)[1]
+  const section = maskMarkdownExamples(body).split(/^#{1,3}\s*(?:Wiki|관련 wiki)\s*$/im)[1]
   if (!section) return []
-  const content = section.split(/^#{1,3}\s/m)[0].replace(/<!--[\s\S]*?-->/g, '')
-  return [...content.matchAll(/wiki\/[^\s\x60)]+/g)].map((match) => match[0])
+  const content = section.split(/^#{1,3}\s/m)[0]
+  return [...new Set([...content.matchAll(/wiki\/[^\s\x60)\]<>]+/g)].map((match) => {
+    const raw = match[0].split('#')[0]
+    const path = posix.normalize(raw)
+    const previous = content[match.index - 1] ?? ''
+    if (/[\w./\\:%-]/.test(previous) || /[\\%?:]/.test(raw) || !path.startsWith('wiki/') || !path.endsWith('.md')) {
+      throw new Error(`Wiki 경로가 올바르지 않습니다: ${raw}`)
+    }
+    return path
+  }))]
 }
 
 /** 중요도 라벨의 순위를 반환합니다. @see wiki/unit/sync/priorityRank.md */
@@ -41,10 +51,19 @@ export function pickNext({ decided, inProgress, maxInProgress = 1, milestones = 
     const numbers = active.map((issue) => `#${issue.number}`).join(', ')
     return { next: null, waiting: `진행 중 ${active.length}건 (${numbers})`, skipped: [] }
   }
-  const busyPaths = new Set(inProgress.flatMap((issue) => readWikiPaths(issue.body)))
+  const busyPaths = new Set(inProgress.flatMap((issue) => {
+    const paths = readWikiPaths(issue.body)
+    if (paths.length === 0) throw new Error(`진행 중 이슈 #${issue.number}의 Wiki 경로가 없습니다`)
+    return paths
+  }))
   const reasonToSkip = (issue) => {
+    const statuses = labelNames(issue).filter((name) => name.startsWith('status:'))
+    if (statuses.length !== 1 || statuses[0] !== 'status:decided') return '상태 라벨이 decided 하나가 아닙니다'
     if (isBlocked(issue)) return '`blocked`'
-    const overlap = readWikiPaths(issue.body).filter((path) => busyPaths.has(path))
+    let paths
+    try { paths = readWikiPaths(issue.body) } catch (error) { return error.message }
+    if (paths.length === 0) return 'Wiki 경로가 없습니다'
+    const overlap = paths.filter((path) => busyPaths.has(path))
     return overlap.length > 0 ? `진행 중 이슈와 wiki 겹침: ${overlap.join(', ')}` : undefined
   }
   const candidates = enabled ? decided.filter((issue) => issue.milestone?.number === current.number) : decided

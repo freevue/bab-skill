@@ -4,7 +4,7 @@ import { rustParts } from './rust-parts.mjs'
 /** 지원하는 최상위 Rust 선언과 호출 관계를 읽습니다. @see wiki/unit/drift/readRust.md */
 export function readRust(text) {
   const { tokens, error } = tokenizeRust(text)
-  const result = { functions: new Map(), types: new Map(), usedNames: new Set(), error, featureError: undefined }
+  const result = { functions: new Map(), types: new Map(), usedNames: new Set(), references: new Set(), error, featureError: undefined }
   if (error) return result
   const aliases = new Map()
   const bodies = []
@@ -38,7 +38,9 @@ export function readRust(text) {
           const pieces = tokens.slice(start + 1, finish).map((token) => token.value)
           if (pieces.some((piece) => ['{', '*'].includes(piece))) result.featureError = '그룹·glob use는 지원 밖입니다'
           const alias = pieces.indexOf('as')
-          if (alias > 0) aliases.set(pieces[alias + 1], pieces[alias - 1])
+          const address = pieces.slice(0, alias < 0 ? pieces.length : alias).join('')
+          const local = alias > 0 ? pieces[alias + 1] : pieces.at(-1)
+          if (local) aliases.set(local, address)
         }
         cursor = finish + 1
         continue
@@ -48,7 +50,8 @@ export function readRust(text) {
     for (const record of bodies) {
       const uses = rustParts.uses(record.body, record.params)
       if (uses.error) result.featureError = uses.error
-      for (const name of uses.names) result.usedNames.add(aliases.get(name) ?? name)
+      for (const name of uses.names) result.usedNames.add((aliases.get(name) ?? name).split('::').at(-1))
+      for (const reference of uses.references) result.references.add(aliases.get(reference) ?? reference)
     }
   } catch (cause) { result.error = cause.message }
   return result

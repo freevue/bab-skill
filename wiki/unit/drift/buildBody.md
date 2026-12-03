@@ -2,7 +2,7 @@
 name: buildBody
 type: unit
 module: plugins/bab/ci/drift
-issues: [24]
+issues: [24, 44]
 code: [plugins/bab/ci/drift/plan.mjs]
 ---
 
@@ -30,7 +30,7 @@ JavaScript 선언에는 타입 표기가 없습니다. 아래 표와 기능 계�
 ## 내부 로직
 
 1. target을 식별 마커에 기록합니다. wiki 경로가 아니면 Wiki는 wiki/index.md를 사용합니다.
-2. 실제 위반 표와 해결 방향 체크리스트, P2와 완료 기준을 생성합니다.
+2. Type은 버그로 생성합니다. 실제 위반 표와 해결 방향 체크리스트, P2와 완료 기준을 생성합니다.
 3. 미검증은 이 함수에 실제 위반으로 전달하지 않습니다.
 
 공통 레코드와 허용 값은 [기능 계약](../../feature/drift-language-support.md)을 따릅니다.

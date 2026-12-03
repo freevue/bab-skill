@@ -1,12 +1,14 @@
 import { toList } from '../../skills/audit/scripts/frontmatter.mjs'
 import { checkCompleteness } from './completeness.mjs'
-import { checkFeatureComposition, checkUsageConsistency } from './relations.mjs'
+import { checkFeatureComposition, checkUsageConsistency, extractUsedNames } from './relations.mjs'
 import { readSignatureBlock } from './source.mjs'
 import { readDefinitionBlock } from './types.mjs'
 import { inspectLanguage } from './language.mjs'
 import { protectedTargets } from './report.mjs'
 import { syntaxFor } from './syntax.mjs'
 import { readRust } from './rust.mjs'
+import { posix } from 'node:path'
+import { readUnitUsage } from './usage.mjs'
 
 const item = (target, kind, message) => ({ target, kind, message })
 
@@ -63,7 +65,8 @@ export const checkShape = (readSource) => (page) => {
 /** 지원 코드에서 문서 없는 export를 찾습니다. @see wiki/unit/drift/checkUndocumentedExports.md */
 export function checkUndocumentedExports(pages, readSource, codePages = pages) {
   const documented = (type) =>
-    new Set(pages.filter((page) => page.type === type).map((page) => page.frontmatter.name))
+    new Set(pages.filter((page) => page.type === type).flatMap((page) =>
+      toList(page.frontmatter.code).map((path) => `${posix.normalize(path)}\u0000${page.frontmatter.name}`)))
   const shapePages = codePages.filter(hasShape)
   const codeFiles = [...new Set(shapePages.flatMap((page) => toList(page.frontmatter.code)))]
   return Object.entries(SHAPES).flatMap(([type, shape]) => {
@@ -72,7 +75,7 @@ export function checkUndocumentedExports(pages, readSource, codePages = pages) {
       const text = readSource(path)
       if (text === undefined) return []
       return [...syntaxFor(path, type).extract(text).keys()]
-        .filter((name) => !names.has(name))
+        .filter((name) => !names.has(`${posix.normalize(path)}\u0000${name}`))
         .map((name) =>
           item(path, '페이지 없는 export', `\`${name}\`의 ${shape.pageLabel} 페이지가 없습니다`)
         )
@@ -101,6 +104,21 @@ export function detectDrift({ pages, readSource, structureIssues }) {
       if (!error) continue
       inspection.canParse = false
       inspection.unverified.push({ target: `wiki/${page.name}`, code, reason: 'unsupported-syntax', message: `${source.path}: ${error}` })
+    }
+  }
+  const units = pages.filter((page) => page.type === 'unit')
+  for (const page of pages.filter((entry) => entry.type === 'feature')) {
+    const inspection = inspections.get(page.name)
+    if (!inspection.canParse) continue
+    for (const path of toList(page.frontmatter.code)) {
+      const text = read(path)
+      if (text === undefined) continue
+      const names = path.toLowerCase().endsWith('.rs') ? readRust(text).usedNames : extractUsedNames(text)
+      const usage = readUnitUsage(path, text, units, names)
+      if (usage.unverified.length === 0) continue
+      inspection.canParse = false
+      inspection.unverified.push({ target: `wiki/${page.name}`, code: toList(page.frontmatter.code),
+        reason: 'unsupported-syntax', message: `${path}: 사용 경로를 확정하지 못했습니다: ${usage.unverified.join(', ')}` })
     }
   }
   const unverified = [...inspections.values()].flatMap((inspection) => inspection.unverified)

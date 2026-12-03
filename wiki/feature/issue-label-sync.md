@@ -1,7 +1,7 @@
 ---
 name: issue-label-sync
 type: feature
-issues: []
+issues: [44]
 code: [plugins/bab/ci/issue-sync.mjs]
 ---
 
@@ -13,6 +13,7 @@ code: [plugins/bab/ci/issue-sync.mjs]
 
 | 유닛 | 역할 |
 | --- | --- |
+| [maskMarkdownExamples](../unit/inspection/maskMarkdownExamples.md) | 코드 예시와 주석을 중요도 판정에서 제외합니다 |
 | [parsePriority](../unit/issue/parsePriority.md) | 본문에서 중요도를 읽습니다 |
 | [planLabelChanges](../unit/issue/planLabelChanges.md) | 추가·제거할 라벨을 계산합니다 |
 

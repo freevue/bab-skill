@@ -2,6 +2,7 @@
 import { execFileSync } from 'node:child_process'
 import { appendFileSync, readFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
+import { maskMarkdownExamples } from '../skills/audit/scripts/markdown.mjs'
 
 const PRIORITY_LABELS = ['P0', 'P1', 'P2', 'P3']
 const STATUS_PREFIX = 'status:'
@@ -12,9 +13,9 @@ const NEXT_HEADING = /^#{1,3}\s/m
  * 이슈 본문의 중요도를 읽습니다. @see wiki/unit/issue/parsePriority.md
  */
 export function parsePriority(body) {
-  const section = (body ?? '').split(PRIORITY_HEADING)[1]
+  const section = maskMarkdownExamples(body).split(PRIORITY_HEADING)[1]
   if (!section) return undefined
-  const content = section.split(NEXT_HEADING)[0].replace(/<!--[\s\S]*?-->/g, '')
+  const content = section.split(NEXT_HEADING)[0]
   const match = content.match(/\b(P[0-3])\b/)
   return match ? match[1] : undefined
 }

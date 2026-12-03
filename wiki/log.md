@@ -124,3 +124,8 @@ type: log
 - [정책](policy/risk-based-acceptance.md)에 관련 위험 선택·목표·측정 조건·미정·가상값·실행 근거의 경계를 기록했습니다.
 - [기능](feature/risk-based-acceptance.md)에 spec·wiki·sync·audit의 흐름과 FT-risk-01~08을 정의했습니다.
 - [검증 범위](policy/verification-scope.md)에 전체 검사 성공과 위험 기준의 충족을 구분하는 규칙을 연결했습니다.
+
+## [2026-12-04] spec | #44 | 검사 입력·심볼·큐 판정 보정
+
+- [정책](policy/inspection-inputs.md)과 [기능](feature/inspection-inputs.md)에 판독 경계와 반례 TC를 정의했습니다.
+- 공용 Markdown·사용 관계 유닛과 기존 중요도·공개 문서·Rust·큐 계약을 보정했습니다.

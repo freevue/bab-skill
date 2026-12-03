@@ -13,6 +13,8 @@ type: index
 
 - [위험별 완료 기준](policy/risk-based-acceptance.md)
 
+- [검사 입력의 판독](policy/inspection-inputs.md)
+
 | 페이지 | 설명 |
 | --- | --- |
 | [검증 범위](policy/verification-scope.md) | 핫픽스 검증 선택·전체 확대·결과 재사용 |
@@ -29,6 +31,8 @@ type: index
 - [스펙 기준선 검사](feature/spec-baseline-check.md)
 
 - [위험별 완료 기준 작성](feature/risk-based-acceptance.md)
+
+- [검사 입력 보정](feature/inspection-inputs.md)
 
 | 페이지 | 설명 |
 | --- | --- |
@@ -48,6 +52,9 @@ type: index
 - [inspectSpecBaseline](unit/baseline/inspectSpecBaseline.md)
 - [loadBaselinePolicy](unit/baseline/loadBaselinePolicy.md)
 - [readBaselineIssue](unit/baseline/readBaselineIssue.md)
+
+- [maskMarkdownExamples](unit/inspection/maskMarkdownExamples.md)
+- [readUnitUsage](unit/inspection/readUnitUsage.md)
 
 | 페이지 | 설명 |
 | --- | --- |

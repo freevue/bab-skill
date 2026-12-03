@@ -9,7 +9,7 @@ export const reader = fileURLToPath(new URL('../../plugins/bab/skills/milestone/
 const fakeGh = fileURLToPath(new URL('./milestone-gh.mjs', import.meta.url))
 export const issue = (number, milestone, priority = 'P1') => ({
   number, title: `작업 ${number}`, body: `# Wiki\nwiki/unit/page-${number}.md`,
-  milestone: { number: milestone }, labels: [{ name: priority }],
+  milestone: { number: milestone }, labels: [{ name: 'status:decided' }, { name: priority }],
 })
 export const fixture = (context, current, changes = {}) => {
   const root = mkdtempSync(join(tmpdir(), 'bab-milestone-cli-'))

@@ -1,7 +1,7 @@
 ---
 name: drift-language-support
 type: feature
-issues: [24]
+issues: [24, 44]
 code: [plugins/bab/ci/drift/rust-scan.mjs, plugins/bab/ci/drift/rust.mjs, plugins/bab/ci/drift/syntax.mjs, plugins/bab/ci/drift-check.mjs, plugins/bab/ci/drift-diff.mjs, plugins/bab/ci/drift-report.mjs, plugins/bab/ci/drift/completeness.mjs, plugins/bab/ci/drift/detect.mjs, plugins/bab/ci/drift/language.mjs, plugins/bab/ci/drift/plan.mjs, plugins/bab/ci/drift/report.mjs]
 ---
 
@@ -13,6 +13,7 @@ code: [plugins/bab/ci/drift/rust-scan.mjs, plugins/bab/ci/drift/rust.mjs, plugin
 
 | 유닛 | 역할 |
 | --- | --- |
+| [readUnitUsage](../unit/inspection/readUnitUsage.md) | 유닛 사용의 소스 경로를 대조합니다 |
 | [inspectLanguage](../unit/drift/inspectLanguage.md) | 언어별 코드 해석 가능 여부와 실제 문서 위반·미검증 근거를 반환합니다. |
 | [makeReport](../unit/drift/makeReport.md) | 미검증 페이지 수와 검사 완료 페이지 수, 집계 상태를 포함한 새 보고서를 반환합니다. |
 | [protectedTargets](../unit/drift/protectedTargets.md) | 미검증 wiki 경로와 관련 코드 경로를 중복 없는 Set으로 반환합니다. |
@@ -172,6 +173,8 @@ CI는 drift-check의 코드 0·1·3·4에서 생성한 유효한 JSON만 비교�
 audit도 `incomplete`와 미검증 목록을 전체 검증 완료 근거로 사용하지 않습니다.
 
 ### 드리프트 이슈 감시
+
+새 감시 이슈는 Type 버그로 등록합니다. 기존 drift 라벨 이슈의 Type 드리프트와 사람이 쓴 본문은 보존합니다.
 
 미검증만으로 실제 드리프트 이슈를 생성하지 않습니다.
 미검증 target과 관련 code 경로를 가리키는 기존 이슈는 본문·상태·라벨을 유지합니다.

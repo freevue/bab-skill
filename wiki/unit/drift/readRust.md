@@ -2,7 +2,7 @@
 name: readRust
 type: unit
 module: plugins/bab/ci/drift
-issues: [24]
+issues: [24, 44]
 code: [plugins/bab/ci/drift/rust.mjs]
 ---
 
@@ -31,7 +31,7 @@ export function readRust(text)
 3. 함수 선언·매개변수·반환형과 구조체 선언·필드를 정규화합니다.
 4. 함수 본문의 내부 선언은 공개 선언에서 제외합니다.
 5. 지원 밖 항목·패턴·중복 이름과 닫히지 않은 구분자는 error로 반환합니다.
-6. 직접 호출 이름을 모읍니다. 미지원 기능 관계는 featureError로 반환합니다.
+6. 직접 호출 이름과 references의 전체 경로·별칭을 모읍니다. 부정 연산·필드 읽기는 허용하며 매크로·메서드·간접 호출은 featureError입니다.
 
 입출력 레코드와 지원 범위는 [기능 계약](../../feature/drift-language-support.md#rust-지원-범위)을 따릅니다.
 Rust 판독 결과의 functions·types는 이름을 키로 한 Map입니다. 각 값은 signature·public과 params·returnType 또는 fields를 담습니다.
@@ -48,6 +48,7 @@ readRust(text)
 
 | 위치 | 용도 |
 | --- | --- |
+| [검사 입력 보정](../../feature/inspection-inputs.md) | 호출 원본 경로와 별칭을 제공합니다 |
 | [언어별 드리프트 검사](../../feature/drift-language-support.md) | Rust 판독과 언어별 대조 |
 
 ## TC

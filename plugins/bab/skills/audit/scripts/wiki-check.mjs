@@ -3,6 +3,7 @@ import { readdirSync, readFileSync, existsSync } from 'node:fs'
 import { join, dirname, relative, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { normalizeText, readFrontmatter } from './frontmatter.mjs'
+import { maskMarkdownExamples } from './markdown.mjs'
 
 const REQUIRED_SECTIONS = {
   unit: ['시그니처', '내부 로직', '사용법', '사용처', 'TC'],
@@ -15,7 +16,6 @@ const SPECIAL_PAGES = ['index.md', 'log.md']
 const INDEX_SECTIONS = { policy: '정책', feature: '기능', unit: '유닛', type: '타입', reference: '참고' }
 const LINK_PATTERN = /\[[^\]]*\]\(([^)\s]+)\)/g
 const TC_ROW_PATTERN = /^\|\s*((?:UT|FT|POL)-[\w-]+-\d+)\s*\|/gm
-const FENCE_PATTERN = /```[\s\S]*?```/g
 
 /**
  * 일반 Markdown 파일을 내보내고, 심볼릭 링크는 따라가지 않습니다.
@@ -33,7 +33,7 @@ export function* walkMarkdown(directory, onLink = () => {}) {
  * 코드 블록을 뺀 본문에서 로컬 링크 대상을 모읍니다.
  */
 export function readLocalLinks(text) {
-  const prose = text.replace(FENCE_PATTERN, '')
+  const prose = maskMarkdownExamples(text)
   return [...prose.matchAll(LINK_PATTERN)]
     .map((match) => match[1].split('#')[0])
     .filter((target) => target && !/^[a-z]+:/i.test(target))
@@ -45,6 +45,7 @@ export function readLocalLinks(text) {
 export const readPage = (wikiRoot) => (filePath) => {
   const text = normalizeText(readFileSync(filePath, 'utf8'))
   const frontmatter = readFrontmatter(text)
+  const prose = maskMarkdownExamples(text)
   return {
     filePath,
     name: relative(wikiRoot, filePath),
@@ -52,8 +53,8 @@ export const readPage = (wikiRoot) => (filePath) => {
     type: typeof frontmatter.type === 'string' ? frontmatter.type : undefined,
     frontmatter,
     links: readLocalLinks(text),
-    headings: [...text.matchAll(/^##\s+(.+)$/gm)].map((match) => match[1].trim()),
-    tcIds: [...text.matchAll(TC_ROW_PATTERN)].map((match) => match[1]),
+    headings: [...prose.matchAll(/^##\s+(.+)$/gm)].map((match) => match[1].trim()),
+    tcIds: [...prose.matchAll(TC_ROW_PATTERN)].map((match) => match[1]),
   }
 }
 
@@ -88,7 +89,7 @@ export function checkOrphans(pages, wikiRoot) {
  */
 export function readIndexEntries(indexPage) {
   let section
-  return indexPage.text.replace(FENCE_PATTERN, '').split('\n').flatMap((line) => {
+  return maskMarkdownExamples(indexPage.text).split('\n').flatMap((line) => {
     const heading = line.match(/^##\s+(.+)$/)
     if (heading) section = heading[1].trim()
     return Object.values(INDEX_SECTIONS).includes(section)

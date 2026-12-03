@@ -63,11 +63,15 @@ export const rustParts = {
   },
   uses(tokens, params) {
     const names = new Set()
+    const references = new Set()
     const bindings = new Set(params.map(({ name }) => name))
     let error
     for (let index = 0; index < tokens.length; index += 1) {
       const value = tokens[index].value
-      if (value === '!' || (value === '.' && rustTokens.name(tokens[index + 1]?.value))) error = '매크로·메서드·간접 호출 관계는 지원 밖입니다'
+      const macro = value === '!' && rustTokens.name(tokens[index - 1]?.value) &&
+        !['return', 'if', 'while', 'else', 'match'].includes(tokens[index - 1]?.value) && ['(', '[', '{'].includes(tokens[index + 1]?.value)
+      const method = value === '.' && rustTokens.name(tokens[index + 1]?.value) && ['(', '::'].includes(tokens[index + 2]?.value)
+      if (macro || method) error = '매크로·메서드·간접 호출 관계는 지원 밖입니다'
       if (value === ')' && tokens[index + 1]?.value === '(') error = '간접 호출 관계는 지원 밖입니다'
       if (value === 'let') {
         const binding = tokens[index + (tokens[index + 1]?.value === 'mut' ? 2 : 1)]?.value
@@ -80,7 +84,14 @@ export const rustParts = {
       if (tokens[next]?.value !== '(' || tokens[index - 1]?.value === '.') continue
       if (bindings.has(value)) error = '변수·매개변수 호출 관계는 지원 밖입니다'
       names.add(value)
+      const segments = [value]
+      let previous = index - 1
+      while (tokens[previous]?.value === '::' && rustTokens.name(tokens[previous - 1]?.value)) {
+        segments.unshift(tokens[previous - 1].value)
+        previous -= 2
+      }
+      references.add(segments.join('::'))
     }
-    return { names, error }
+    return { names, references, error }
   },
 }

@@ -4,7 +4,7 @@ import { parseArgs, pickNext, priorityRank, readWikiPaths } from '../plugins/bab
 
 const issue = (number, milestone, priority = 'P1', page = `page-${number}`, extra = []) => ({
   number, title: `작업 ${number}`, milestone: milestone === null ? null : { number: milestone },
-  body: `# Wiki\nwiki/unit/${page}.md`, labels: [priority, ...extra].map((name) => ({ name })),
+  body: `# Wiki\nwiki/unit/${page}.md`, labels: ['status:decided', priority, ...extra].map((name) => ({ name })),
 })
 const scope = (changes = {}) => ({ enabled: true, current: { number: 2, state: 'open', openIssues: 3, ...changes } })
 

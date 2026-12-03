@@ -2,7 +2,7 @@
 name: checkUndocumentedExports
 type: unit
 module: plugins/bab/ci/drift
-issues: [24]
+issues: [24, 44]
 code: [plugins/bab/ci/drift/detect.mjs]
 ---
 
@@ -30,9 +30,9 @@ JavaScript 선언에는 타입 표기가 없습니다. 아래 표와 기능 계�
 
 ## 내부 로직
 
-1. 전체 pages에서 유닛·타입 이름을 각각 모읍니다.
+1. 전체 pages에서 종류·정규화한 코드 경로·이름의 조합을 모읍니다.
 2. codePages의 유닛·타입이 가리키는 코드 파일만 중복 없이 읽습니다.
-3. 함수·타입 export에서 전체 문서의 이름을 제외합니다. 없는 이름을 페이지 없는 export로 반환합니다.
+3. 함수·타입 export마다 같은 파일·종류·이름의 문서가 있는지 확인합니다. 없으면 페이지 없는 export로 반환합니다.
 
 공통 레코드와 허용 값은 [기능 계약](../../feature/drift-language-support.md)을 따릅니다.
 
@@ -56,3 +56,5 @@ checkUndocumentedExports(pages, readSource, codePages)
 | --- | --- | --- |
 | UT-checkUndocumentedExports-01 | 기존 문서에 있는 이름과 지원 코드 | 빈 위반 목록 |
 | UT-checkUndocumentedExports-02 | 지원 코드의 문서 없는 export | 페이지 없는 export |
+
+| UT-checkUndocumentedExports-03 | 다른 파일의 동명 문서만 존재 | 해당 파일의 누락 보고 |

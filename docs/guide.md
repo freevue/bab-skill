@@ -944,6 +944,8 @@ The reporter preserves unverified targets, synchronizes checked targets, and ret
 
 ### Issue creation and updates
 
+New monitoring issues use `버그` in `# Type`. Existing issues with the `drift` label may keep the older `드리프트` type and their existing body.
+
 - Create one issue per page or code file. In existing open issues, update only automated results. Preserve the person's approach and body text.
 - Add `현재 드리프트 검사 결과` once to issues from older versions. Use the spec form and labels `status:proposed`, `P2`, and `drift`.
 - A person or agent chooses the approach. After deciding to match code to wiki, use `/bab:sync`. Wiki changes need a spec-change reason comment.
@@ -1001,14 +1003,16 @@ If any page fails, selection ends with an error. It does not choose work from a 
 
 | Order | Rule |
 | --- | --- |
-| 1 | Select open `status:decided` issues. Exclude `blocked` issues. |
+| 1 | Select open issues whose only status label is `status:decided`. Exclude `blocked` issues. |
 | 2 | Wait when unblocked open `status:in-progress` issues reach the limit, which defaults to 1. |
-| 3 | Skip candidates whose `# Wiki` paths overlap work in progress. Protect blocked in-progress issue paths too. |
+| 3 | Normalize `# Wiki` paths from the actual body and skip candidates that overlap work in progress. Protect blocked in-progress issue paths too. |
 | 4 | Sort by priority from `P0` to `P3`, then oldest first. Issues without a priority label come last. |
 
 > [!IMPORTANT]
 > The default limit is one unblocked issue in progress.
 > To change it, pass `--max-in-progress N`.
+
+Headings, priorities, and Wiki paths inside code fences or HTML comments are examples and are excluded. Candidates with no paths or paths outside wiki are skipped with a reason. Invalid protected paths in work in progress stop the query with an error.
 
 ### Stopping and `blocked`
 
