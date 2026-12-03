@@ -9,6 +9,8 @@ type: index
 
 ## 정책
 
+- [확정 스펙의 내용 기준선](policy/spec-baselines.md)
+
 | 페이지 | 설명 |
 | --- | --- |
 | [검증 범위](policy/verification-scope.md) | 핫픽스 검증 선택·전체 확대·결과 재사용 |
@@ -22,6 +24,8 @@ type: index
 
 ## 기능
 
+- [스펙 기준선 검사](feature/spec-baseline-check.md)
+
 | 페이지 | 설명 |
 | --- | --- |
 | [핫픽스 검증](feature/hotfix-verification.md) | hotfix 진입과 sync·audit의 실행 근거 공유 |
@@ -34,6 +38,12 @@ type: index
 | [언어별 드리프트 검사](feature/drift-language-support.md) | 지원 범위·CLI·CI·감시 |
 
 ## 유닛
+
+- [readSpecSections](unit/baseline/readSpecSections.md)
+- [createSpecBaseline](unit/baseline/createSpecBaseline.md)
+- [inspectSpecBaseline](unit/baseline/inspectSpecBaseline.md)
+- [loadBaselinePolicy](unit/baseline/loadBaselinePolicy.md)
+- [readBaselineIssue](unit/baseline/readBaselineIssue.md)
 
 | 페이지 | 설명 |
 | --- | --- |

@@ -112,3 +112,9 @@ type: log
 - [diffProse](unit/prose/diffProse.md)에 새 위반의 비교 키, 중복과 파일 경계를 정의했습니다.
 - [한글 문서 정책](policy/document-writing.md)에 기존 위반과 실행 오류의 처리 기준을 연결했습니다.
 - 내용이 같은 문서의 재검사와 코드 울타리 판독의 반복 복사를 제거했습니다.
+
+## [2026-12-03] spec | #36 | 확정 스펙의 내용 기준선
+
+- [정책](policy/spec-baselines.md)에 비교·도입·구형 이슈·오류의 경계를 기록했습니다.
+- [기능](feature/spec-baseline-check.md)과 기준선 유닛 5개의 계약·TC를 정의했습니다.
+- 확정 코멘트·CLI·sync·PR 재검사를 같은 기준에 연결합니다.
