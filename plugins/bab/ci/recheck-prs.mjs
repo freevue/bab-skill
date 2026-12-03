@@ -16,7 +16,7 @@ function selectPulls(eventName, event) {
   if (eventName !== 'issues' || !event.issue || event.issue.pull_request) return
   const statusLabelChanged = ['labeled', 'unlabeled'].includes(event.action) &&
     event.label?.name?.startsWith('status:')
-  if (!statusLabelChanged && !['closed', 'reopened'].includes(event.action)) return
+  if (!statusLabelChanged && !['edited', 'closed', 'reopened'].includes(event.action)) return
   return ({ body }) => {
     const { closing, references } = parseIssueRefs(body)
     return closing.includes(event.issue.number) || references.includes(event.issue.number)
@@ -51,9 +51,10 @@ function run() {
   const heads = new Set(pulls.filter(select).map(({ head }) => head.sha))
   const fetchIssue = viewIssue(GITHUB_REPOSITORY)
   const issues = new Map()
-  const loadIssue = (number) => {
-    if (!issues.has(number)) issues.set(number, fetchIssue(number))
-    return issues.get(number)
+  const loadIssue = (number, baselineRequired) => {
+    const key = `${number}:${baselineRequired}`
+    if (!issues.has(key)) issues.set(key, fetchIssue(number, baselineRequired))
+    return issues.get(key)
   }
   let summary = heads.size === 0 ? '다시 검사할 열린 PR이 없습니다.\n' : ''
   // 상태는 커밋 단위입니다. 같은 커밋의 다른 열린 PR이 실패하면 통과로 덮어쓰지 않습니다.
@@ -62,7 +63,8 @@ function run() {
       number: pull.number,
       violations: guardPullRequest(pull, loadIssue),
     }))
-    summary += checks.map(({ number, violations }) => `# PR #${number}\n\n${formatSummary(violations)}`).join('\n')
+    summary += checks.map(({ number, violations }) =>
+      `# PR #${number}\n\n${formatSummary(violations, [...issues.values()])}`).join('\n')
     try {
       publish(GITHUB_REPOSITORY, sha, checks.every(({ violations }) => violations.length === 0))
     } catch (error) {

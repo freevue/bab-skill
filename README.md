@@ -78,6 +78,8 @@ I approve the page-number behavior in issue #12.
 Use bab:spec to record the reason and mark the issue as decided.
 ```
 
+[Spec baselines](docs/guide.md#spec-baselines) distinguish the decided body from later changes.
+
 ### 4. Build and review the PR
 
 ```text

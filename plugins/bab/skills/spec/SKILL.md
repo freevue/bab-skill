@@ -85,7 +85,8 @@ gh issue create --repo <OWNER/REPO> --title "[스펙]: <제목>" --body-file <�
 
 | 지시 | 순서 |
 | --- | --- |
-| 확정 | 필수 항목이 빠졌으면 사용자에게 누락을 알립니다. 모두 있으면 확정 코멘트 후 `status:proposed`를 `status:decided`로 바꿉니다 |
+| 확정 | 필수 항목이 빠졌으면 누락을 보고합니다. 모두 있으면 아래 기준선 절차로 사유·기록을 남긴 뒤 `status:proposed`를 `status:decided`로 바꿉니다 |
+| 재확정 | 변경 이유를 남기고 `status:proposed`로 전이 → 합의한 본문 반영 → 새 사유·기준선 코멘트 → `status:decided`로 전이 |
 | 취소 | 사유 코멘트 → `gh issue close <N> --reason "not planned"` → `status:*` 라벨 제거 |
 | 재오픈 | 바뀐 스펙을 본문에 반영 → 사유 코멘트 → `gh issue reopen <N>` → `status:*` 라벨을 `status:proposed` 하나로 맞춥니다. 사용자가 다시 확정을 지시하면 위의 확정 순서를 따릅니다 |
 | 수동 완료 | 사유 코멘트 → `gh issue close <N> --reason completed` |
@@ -99,3 +100,41 @@ gh issue create --repo <OWNER/REPO> --title "[스펙]: <제목>" --body-file <�
 - 사유: {한 문장}
 - 근거: {관련 코멘트·PR 링크}
 ```
+
+### 확정 내용 기준선
+
+기준선은 확정한 본문의 섹션별 SHA-256 기록입니다. 작성자 신원이나 위변조 방지를 보증하는 서명은 아닙니다.
+새 확정과 재확정에서는 합의한 후속 코멘트를 본문에 반영한 뒤 다음 명령을 실행합니다.
+
+```bash
+node <이 스킬 폴더>/scripts/spec-baseline.mjs create <본문 파일>
+```
+
+출력 전체를 위 사유와 같은 코멘트 파일에 넣습니다. 본문이 준비한 파일과 같은지 확인하고 다음 명령으로 기록합니다.
+
+```bash
+gh issue comment <N> --repo <OWNER/REPO> --body-file <사유와 기준선 파일>
+```
+
+기록 후 `status:proposed`를 `status:decided`로 바꿉니다. 재확정은 이전 기록을 수정하지 않고 새 코멘트를 추가합니다.
+재확정의 proposed → 새 코멘트 → decided 순서는 열린 PR의 같은 SHA를 재검사하게 합니다.
+중단한 작업의 `status:in-progress` → `status:decided` 재개는 새 확정이 아니며 기존 기준선을 유지합니다.
+
+```bash
+node <이 스킬 폴더>/scripts/spec-baseline.mjs check <OWNER/REPO> <N>
+```
+
+| 종료 코드 | 결과 | 판단 |
+| --- | --- | --- |
+| `0` | `match` | 확정 본문과 일치합니다 |
+| `1` | `changed` · `missing` | 본문을 확인하고 새 기록·상태 전이로 재확정합니다 |
+| `2` | `error` | 입력·설정·기록·조회 오류입니다. 통과로 처리하지 않습니다 |
+| `3` | `legacy` | 기준선 미등록·내용 비교 미검증입니다. 기존 라벨 게이트를 적용합니다 |
+
+기본 브랜치의 고정 SHA에서 `.bab/spec-baselines.json`을 읽습니다. PR 변경본의 설정은 신뢰하지 않습니다.
+도입 전 이슈라도 기록이 있으면 비교합니다. 기록 없는 이슈는 도입 경계 이후 생성·새 확정 여부로 필수 기록과 legacy를 구분합니다.
+설정과 기록이 모두 없으면 legacy입니다.
+
+Why·What·How·Wiki·Acceptance의 내용과 순서를 비교하며 Type·Priority·라벨·일반 진행 코멘트는 제외합니다.
+쓰기 권한을 확인한 작성자의 최신 기록을 검사합니다. 잘못된 최신 기록을 이전 기록으로 대신하지 않습니다.
+후속 결정 코멘트의 의미는 자동 비교하지 않습니다. 본문과 다르면 합의 내용을 반영하고 재확정합니다.
