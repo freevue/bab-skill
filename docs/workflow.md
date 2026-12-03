@@ -27,6 +27,9 @@ PR의 [문서 품질 리포트](../wiki/feature/document-quality-report.md)는 �
 
 `bab:issues`는 어느 단계에서든 현재 이슈를 읽을 때 쓸 수 있습니다. 목록을 본 뒤 이슈 내용을 바꾸려면 `bab:spec`, 확정된 이슈를 진행하려면 `bab:sync`를 호출합니다.
 
+spec은 새 확정·재확정 사유와 내용 기준선을 함께 기록합니다. sync와 PR 게이트는 현재 본문을 비교합니다.
+재확정은 proposed → 새 기록 → decided 순서이며, legacy는 내용 비교 미검증입니다. [도입 경계와 검사 결과](guide.ko.md#확정-내용-기준선)를 확인합니다.
+
 `bab:milestone`은 선택형 셋업입니다. 기존 스펙을 정리한 뒤 spec은 소속을 정하고 sync는 현재 묶음에서 한 이슈를 고릅니다.
 현재 묶음에 후보가 없으면 대기합니다. 다음 선택과 사람의 목표·화면 검토는 자동으로 처리하지 않습니다.
 
@@ -55,7 +58,7 @@ flowchart TD
   publish -->|통과 및 승인| pr["PR 생성 · 실제 변경과 검증 근거"]
   pr --> shape["guard / pr · 형상 검사와 문서 보고"]
   pr --> gate["bab / issue gate · 이슈 연결과 확정"]
-  state["연결된 이슈의 상태 변경"] --> gate
+  state["연결된 이슈의 본문·상태 변경"] --> gate
   shape --> guard{"두 검사 통과?"}
   gate --> guard
   guard -->|실패| implementation

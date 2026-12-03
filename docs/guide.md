@@ -406,6 +406,47 @@ When an issue closes, CI removes its `status:*` labels.
 - Keep exact implementation contracts in the wiki and local rules. Linked PRs record actual additions, changes, deletions, and verification results.
 - Commit in this order: wiki, failing tests, code. Readers see the spec, test criteria, and implementation in sequence.
 
+### Spec baselines
+
+A baseline records a SHA-256 hash for each section of the decided issue body. It does not certify identity or prevent tampering.
+For a new or renewed decision, first put the agreed changes in the body. Then create the record:
+
+```bash
+node <plugin root>/skills/spec/scripts/spec-baseline.mjs create <body file>
+```
+
+Put the full output and decision reason in one comment file. Post it with `gh issue comment <N> --repo <OWNER/REPO> --body-file <file>`.
+To decide again, change to `status:proposed`, add a new reason and baseline comment, then change to `status:decided`. Keep earlier records.
+These label events recheck open PRs at the same SHA. Resuming from `status:in-progress` to `status:decided` keeps the existing baseline.
+
+The check compares the content and order of Why, What, How, Wiki, and Acceptance. It excludes Type, Priority, labels, and ordinary progress comments.
+English and older Korean headings, line endings, and blank lines at the edges are normalized. Internal spaces, code, links, and condition values are preserved.
+The latest record from an author with verified write permission is checked. Sync and audit separately report later decision comments that require a new decision.
+
+```bash
+node <plugin root>/skills/spec/scripts/spec-baseline.mjs check <OWNER/REPO> <N>
+```
+
+| Exit code | Result | Meaning |
+| --- | --- | --- |
+| `0` | `match` | The current body matches the decision record. |
+| `1` | `changed` or `missing` | Changed content or a missing required record blocks progress. |
+| `2` | `error` | Input, configuration, lookup, or record error. An older record cannot turn this into a pass. |
+| `3` | `legacy` | Keep the existing label gate. Report the missing baseline and unverified content comparison separately. |
+
+After a supporting checker and workflow are installed, activate required records through `.bab/spec-baselines.json` on the default branch.
+The timestamp below is an example. Set `requiredSince` to the actual adoption boundary as a UTC ISO timestamp.
+
+```json
+{"version": 1, "requiredSince": "2026-12-03T00:00:00Z"}
+```
+
+The checker reads configuration at a fixed default-branch SHA. It does not trust configuration from the PR changes.
+Issues created or newly decided after the boundary require a record. Existing issues do not need a bulk renewal of their decisions.
+Without configuration, or for decisions before adoption, a missing record is legacy. An existing record is checked regardless of adoption.
+
+Read the [spec procedure (Korean)](../plugins/bab/skills/spec/SKILL.md#확정-내용-기준선) and [baseline policy (Korean)](../wiki/policy/spec-baselines.md) for the exact rules.
+
 ## Wiki structure
 
 The following examples turn the page-clamping spec from issue #12 into implementation contracts.
@@ -745,10 +786,10 @@ GitHub Actions runs the same rules when an agent skips an inspection or a person
 | Event | Inspection or action | Failure condition or result |
 | --- | --- | --- |
 | PR opened, edited, pushed, or relabeled | Issue link | Without `no-spec`, link a real issue with `Closes #N` or `Refs #N`. HTML comments and fenced or inline code are excluded. |
-| Same PR events | Decision gate | A `Closes` issue must be open and carry `status:decided` or `status:in-progress`. Otherwise, the gate fails. |
+| Same PR events | Decision gate | A `Closes` issue must be open and carry `status:decided` or `status:in-progress`. Baseline results `changed`, `missing`, and `error` also fail. Report legacy separately. |
 | Same PR events | Contract match and document completeness | Run `drift-check` on base and PR. New mismatches, missing details, or deletion of an existing `wiki/index.md` fail. String contents are not declarations. |
 | Same PR events | Document quality report | List new prose findings in the Actions summary. Findings are advisory. An execution error fails the check. |
-| Issue `status:*` label changed, closed, or reopened | Open PR reinspection | Read current issue states and update `bab / issue gate` on linked PRs' latest commits. |
+| Issue body edited, `status:*` label changed, closed, or reopened | Open PR reinspection | Read the current body and state. Update `bab / issue gate` on linked PRs, including the same SHA. |
 | Issue opened or edited | Priority synchronization | Set `P0` to `P3` labels from `# Priority`. |
 | Issue closed | Status cleanup | Remove `status:*` labels. |
 
@@ -1106,7 +1147,7 @@ For example, ask the agent to document the existing code in `src/page`.
 `/bab:sync` does not change the spec during implementation.
 
 1. A person or agent records the changed spec in the issue body and comments under `/bab:spec` rules.
-2. Mark the issue as decided again.
+2. Change to `status:proposed`, add a new reason and baseline, then change to `status:decided`.
 3. Run `/bab:sync` again. It starts with wiki updates on the same branch.
 
 For a closed issue, first leave a reason comment and reopen it.

@@ -2,6 +2,8 @@
 import { execFileSync } from 'node:child_process'
 import { appendFileSync, readFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
+import { loadBaselinePolicy, readBaselineIssue } from './baseline-github.mjs'
+import { inspectSpecBaseline } from './spec-baseline.mjs'
 
 const CLOSING_PATTERN = /\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\s+#(\d+)\b/gi
 const REFERENCE_PATTERN = /\brefs?\s+#(\d+)\b/gi
@@ -54,7 +56,11 @@ export function checkGateRule(issue) {
       violation('확정 게이트', `#${issue.number}이 열려 있지 않습니다`, '열린 이슈를 연결하세요'),
     ]
   }
-  if (labels.some((label) => GATE_LABELS.includes(label))) return []
+  if (labels.some((label) => GATE_LABELS.includes(label))) {
+    const baseline = issue.baseline ?? inspectSpecBaseline(issue, null)
+    if (['match', 'legacy'].includes(baseline.status)) return []
+    return [violation('내용 기준선', `#${issue.number}: ${baseline.message}`, '변경 내용을 확인하고 스펙을 다시 확정하세요')]
+  }
   return [
     violation(
       '확정 게이트',
@@ -64,21 +70,23 @@ export function checkGateRule(issue) {
   ]
 }
 
-export const viewIssue = (repository) => (issueNumber) =>
-  JSON.parse(
-    execFileSync(
-      'gh',
-      ['issue', 'view', String(issueNumber), '-R', repository, '--json', 'number,state,labels'],
-      { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }
-    )
-  )
+export const viewIssue = (repository) => {
+  let policy
+  return (issueNumber, baselineRequired = true) => {
+    if (!baselineRequired) return JSON.parse(execFileSync('gh', [
+      'issue', 'view', String(issueNumber), '-R', repository, '--json', 'number,state,labels',
+    ], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }))
+    if (policy === undefined) policy = loadBaselinePolicy(repository)
+    return readBaselineIssue(repository, issueNumber, policy)
+  }
+}
 
 /**
  * 참조한 이슈를 조회하고 필요하면 확정 상태를 검사합니다.
  */
 const checkIssue = (loadIssue, rule, validate) => (issueNumber) => {
   try {
-    const issue = loadIssue(issueNumber)
+    const issue = loadIssue(issueNumber, rule === '확정 게이트')
     if (issue?.number === issueNumber) return validate(issue)
   } catch {
     return [violation(rule, `#${issueNumber}을 조회할 수 없습니다`, '이슈 번호와 조회 권한을 확인하세요')]
@@ -103,11 +111,13 @@ export function guardPullRequest(pullRequest, loadIssue) {
   ]
 }
 
-export const formatSummary = (violations) => {
-  if (violations.length === 0) return '## bab PR guard\n\n모든 검사를 통과했습니다.\n'
+export const formatSummary = (violations, issues = []) => {
+  const notes = issues.filter((issue) => issue.baseline?.status === 'legacy')
+    .map((issue) => `#${issue.number}: 기준선 미등록, 내용 비교 미검증입니다.\n`).join('')
+  if (violations.length === 0) return `## bab PR guard\n\n게이트 위반이 없습니다.\n${notes}`
   const rows = violations.map(({ rule, message, fix }) => `| ${rule} | ${message} | ${fix} |`)
   const header = ['## bab PR guard', '', '| 규칙 | 문제 | 고치는 법 |', '| --- | --- | --- |']
-  return [...header, ...rows, ''].join('\n')
+  return [...header, ...rows, '', notes].join('\n')
 }
 
 const writeSummary = (text) => {
@@ -121,8 +131,15 @@ const run = () => {
     process.stdout.write('PR 이벤트가 아니므로 건너뜁니다.\n')
     return 0
   }
-  const violations = guardPullRequest(event.pull_request, viewIssue(process.env.GITHUB_REPOSITORY))
-  writeSummary(formatSummary(violations))
+  const issues = []
+  const queryIssue = viewIssue(process.env.GITHUB_REPOSITORY)
+  const loadIssue = (number, baselineRequired) => {
+    const issue = queryIssue(number, baselineRequired)
+    issues.push(issue)
+    return issue
+  }
+  const violations = guardPullRequest(event.pull_request, loadIssue)
+  writeSummary(formatSummary(violations, issues))
   return violations.length === 0 ? 0 : 1
 }
 

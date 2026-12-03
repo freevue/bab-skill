@@ -10,7 +10,7 @@ import {
 test('UT-readSpecSections-01 영어·한글 제목과 줄바꿈만 다르면 같은 섹션이다', () => {
   assert.deepEqual(readSpecSections(specBody), specSections)
   const korean = { Type: '종류', Why: '왜', What: '무엇을', How: '어떻게', Priority: '중요도', Wiki: '관련 wiki', Acceptance: '검증 기준' }
-  const translated = specBody.replace(/^# (\w+)$/gm, (_, name) => `### ${korean[name]}`)
+  const translated = specBody.replace(/^# (\w+)$/gm, (heading, name) => `### ${korean[name]}`)
   assert.deepEqual(readSpecSections(`\r\n${translated.replaceAll('\n', '\r\n')}\r\n`), specSections)
   assert.deepEqual(readSpecSections(specBody.replaceAll('\n', '\r')), specSections)
 })
@@ -101,6 +101,10 @@ test('UT-inspectSpecBaseline-05 최신 기록의 형식 오류를 과거 성공�
     const issue = baselineIssue({ comments: [{ body: baselineComment() }, { body }] })
     assert.equal(inspectSpecBaseline(issue, null).status, 'error')
   }
+  const privateBody = '<!-- bab-spec-baseline {"비공개_검사용_표식":잘못된JSON} -->'
+  const result = inspectSpecBaseline(baselineIssue({ comments: [{ body: privateBody }] }), null)
+  assert.equal(result.status, 'error')
+  assert.equal(result.message.includes('비공개_검사용_표식'), false)
 })
 
 test('UT-inspectSpecBaseline-05 정책·시각·이력·본문 오류를 legacy로 처리하지 않는다', () => {
@@ -109,5 +113,16 @@ test('UT-inspectSpecBaseline-05 정책·시각·이력·본문 오류를 legacy�
   }
   for (const overrides of [{ body: '# Why\n이유' }, { createdAt: '시각 오류' }, { events: [{ event: 'labeled', created_at: '시각 오류', label: { name: 'status:decided' } }] }]) {
     assert.equal(inspectSpecBaseline(baselineIssue(overrides), baselinePolicy).status, 'error')
+  }
+})
+
+test('UT-inspectSpecBaseline-05 기록 없는 구형 이슈의 본문 오류도 숨기지 않는다', () => {
+  const bodies = ['# Why\nprivate-sentinel', specBody.replace('이유', '  '), `${specBody}\n# Why\nprivate-sentinel`]
+  for (const policy of [null, baselinePolicy]) {
+    for (const body of bodies) {
+      const result = inspectSpecBaseline(baselineIssue({ body, comments: [] }), policy)
+      assert.equal(result.status, 'error')
+      assert.ok(!result.message.includes('private-sentinel'))
+    }
   }
 })

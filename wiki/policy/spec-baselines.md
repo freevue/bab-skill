@@ -26,6 +26,7 @@ code: []
 | POL-baseline-11 | sync 시작과 Closes 계열 참조의 PR 게이트에서 비교합니다. Refs의 존재 확인과 no-spec의 기존 적용 범위를 유지합니다 | #36 |
 | POL-baseline-12 | 본문 edited와 상태 라벨 전이에서 열린 PR의 같은 SHA를 재검사합니다. 같은 SHA의 다른 열린 PR이 실패하면 성공으로 덮어쓰지 않습니다 | #36 |
 
+표식은 `<!-- bab-spec-baseline {"version":1,"sections":[]} -->` 형식을 쓰며 sections에는 다섯 이름과 해시를 채웁니다.
 새 정책은 지원하는 검사기와 workflow를 설치한 뒤 기본 브랜치에 도입 설정을 기록해 적용합니다. 기존 이슈 전체를 일괄 재확정하지 않습니다.
 
 ## 적용 기능
