@@ -141,3 +141,7 @@ type: log
 ## [2026-12-04] spec | #39 | 스킬 판단 평가
 
 - [정책](policy/skill-evaluation.md)과 [기능](feature/skill-evaluation.md)에 고정 입력·평가표·반복·버전 비교와 중대한 실패 기준을 기록했습니다.
+
+## [2026-12-04] spec | #40 | 운영 확인과 복구 인계
+
+- [정책](policy/operational-handoff.md)과 [기능](feature/operational-handoff.md)에 적용·환경·확인·복구와 구현·운영 인수의 분리 기준을 기록했습니다.
