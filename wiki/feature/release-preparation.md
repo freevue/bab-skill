@@ -11,7 +11,7 @@ code: []
 
 ## 구성 유닛
 
-코드 유닛은 없습니다. sync·audit과 기존 Git·패키지 검사를 사용합니다.
+코드 유닛은 없습니다. [sync](../../plugins/bab/skills/sync/SKILL.md)·[audit](../../plugins/bab/skills/audit/SKILL.md)과 기존 Git·패키지 검사를 사용합니다.
 
 ## 흐름
 

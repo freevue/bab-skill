@@ -961,6 +961,12 @@ New monitoring issues use `버그` in `# Type`. Existing issues with the `drift`
 
 ---
 
+### Independent acceptance and counterexamples
+
+For contract changes that can affect access rights, money, or data integrity, define inputs and expected results from an agreed contract before reading the implementation. Record the source version and test relevant allowed, denied, and failure cases. Disclose artifacts already read and the limits of reviewer, artifact, and expectation separation. Missing or conflicting evidence remains unverified. Small local edits do not require another reviewer or approval.
+
+Use the [acceptance procedure](../plugins/bab/skills/sync/references/independent-acceptance.md).
+
 ## Spec queue
 
 The queue selects decided issues in a fixed order and runs bab sync one issue at a time.
