@@ -313,6 +313,28 @@ Distinguish direct execution, reuse, pending work, and unverified behavior. Keep
 Audit still compares the meaning of the contracts and code.
 The [shared verification rules (Korean)](../plugins/bab/skills/sync/references/verification.md) define the full criteria and record format.
 
+## Risk-based acceptance criteria
+
+Spec selects only security, performance, and recovery risks relevant to the change. Record one line explaining each excluded area.
+Documentation changes with no behavior impact do not need every risk target. Reuse existing project policies and agreed targets with their sources.
+
+| Relevant risk | Details to establish in the spec |
+| --- | --- |
+| Security | Protected data or behavior, actors, ownership, trust boundaries, and allowed or denied results |
+| Sensitive data storage or deletion | Required access conditions, retention period, deletion conditions, and verification method |
+| Performance | Measurement environment, dataset size, load, metric, unit, agreed target, and measurement method. Include conditions for percentiles and error rates. |
+| Data changes or recovery | Data integrity, intermediate failure states, acceptable interruption and loss, and verification method |
+
+A trust boundary is where trust in data or access permissions changes.
+Use `What` for protected behavior and targets. Use `How` for failure impact and verification conditions, and `Acceptance` for observable results linked to TCs.
+Ask specific questions about missing conditions. Distinguish illustrative values from actual agreements, and never mark unknown or illustrative targets as satisfied.
+
+Wiki connects the agreed conditions to policies, features, and TCs. Sync and audit compare each criterion with the actual inspection scope and environment.
+A successful full check does not prove criteria it did not cover. Reuse valid records with the same scope, inputs, and environment under existing rules.
+
+Do not install tools as a bundle. Load tests, recovery actions, and access to operational data follow the existing authorization scope.
+Distinguish skill questions and contract writing from product verification. Read the [shared procedure and illustrative examples (Korean)](../plugins/bab/skills/wiki/references/risk-based-acceptance.md).
+
 ## Spec example
 
 Open a GitHub issue with the spec template, or ask the agent to create one.

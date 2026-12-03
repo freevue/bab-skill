@@ -68,6 +68,8 @@ If the list is empty, return an empty list. Ask me about any missing decisions.
 
 The agent asks about missing decisions and records the change in an issue. This agreed change is the spec.
 
+Define relevant security, performance, and recovery targets with [risk-based acceptance criteria](docs/guide.md#risk-based-acceptance-criteria).
+
 ### 3. Review and approve the spec
 
 Read the issue to make sure that it describes the behavior you want. Replace the example number `#12` with the actual issue number.

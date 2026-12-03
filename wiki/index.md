@@ -11,6 +11,8 @@ type: index
 
 - [확정 스펙의 내용 기준선](policy/spec-baselines.md)
 
+- [위험별 완료 기준](policy/risk-based-acceptance.md)
+
 | 페이지 | 설명 |
 | --- | --- |
 | [검증 범위](policy/verification-scope.md) | 핫픽스 검증 선택·전체 확대·결과 재사용 |
@@ -25,6 +27,8 @@ type: index
 ## 기능
 
 - [스펙 기준선 검사](feature/spec-baseline-check.md)
+
+- [위험별 완료 기준 작성](feature/risk-based-acceptance.md)
 
 | 페이지 | 설명 |
 | --- | --- |

@@ -118,3 +118,9 @@ type: log
 - [정책](policy/spec-baselines.md)에 비교·도입·구형 이슈·오류의 경계를 기록했습니다.
 - [기능](feature/spec-baseline-check.md)과 기준선 유닛 5개의 계약·TC를 정의했습니다.
 - 확정 코멘트·CLI·sync·PR 재검사를 같은 기준에 연결합니다.
+
+## [2026-12-03] spec | #37 | 위험별 완료 기준
+
+- [정책](policy/risk-based-acceptance.md)에 관련 위험 선택·목표·측정 조건·미정·가상값·실행 근거의 경계를 기록했습니다.
+- [기능](feature/risk-based-acceptance.md)에 spec·wiki·sync·audit의 흐름과 FT-risk-01~08을 정의했습니다.
+- [검증 범위](policy/verification-scope.md)에 전체 검사 성공과 위험 기준의 충족을 구분하는 규칙을 연결했습니다.
