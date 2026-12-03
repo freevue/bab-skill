@@ -31,7 +31,7 @@ export function readUnitUsage(path, text, units, usedNames)
 
 1. code 경로를 POSIX 방식으로 정규화합니다. 같은 코드 파일의 사용 이름은 그 파일의 유닛으로 연결합니다. Rust는 실제 bare 호출도 있어야 합니다.
 2. JS·TS의 실제 named import 원문에서 원래 이름과 상대 소스 경로를 읽습니다. 확장자·index 파일과 JS 표기의 TS 원본을 대조합니다.
-3. Rust 참조는 readRust의 references에서 읽습니다. src/lib.rs·src/main.rs를 crate 루트로 가정합니다. src/foo.rs는 foo 모듈이며 src/foo/mod.rs도 같은 모듈입니다. self는 현재 모듈, super는 부모 모듈, crate는 루트로 옮긴 뒤 나머지 경로의 .rs·mod.rs를 대조합니다. src 밖, 루트 밖 super, 외부 crate·재export 경로는 확정하지 않습니다.
+3. Rust 메서드는 소유타입::메서드 이름이며 참조 경로에서 마지막 두 이름을 소스 선언으로 대조합니다. Rust 참조는 readRust의 references에서 읽습니다. src/lib.rs·src/main.rs를 crate 루트로 가정합니다. src/foo.rs는 foo 모듈이며 src/foo/mod.rs도 같은 모듈입니다. self는 현재 모듈, super는 부모 모듈, crate는 루트로 옮긴 뒤 나머지 경로의 .rs·mod.rs를 대조합니다. src 밖, 루트 밖 super, 외부 crate·재export 경로는 확정하지 않습니다.
 4. 알려진 이름의 사용을 소스 경로와 연결할 수 없으면 unverified에 기록합니다. 같은 이름의 다른 유닛이 실제로 확인됐으면 그 이름을 unverified에서 제외합니다. 다른 파일의 같은 이름만으로 사용을 인정하지 않습니다.
 
 ## 사용법

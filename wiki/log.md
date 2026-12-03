@@ -149,3 +149,7 @@ type: log
 ## [2026-12-04] spec | #41 | 설계 결정 기록
 
 - [정책](policy/design-decisions.md)과 [기능](feature/design-decision-recording.md)에 적용·대안·가정·현재 제약과 재검토 기준을 기록했습니다.
+
+## [2026-12-04] spec | #47 | Rust 형상과 실행 검증
+
+- [정책](policy/rust-verification.md)과 [기능](feature/rust-verification.md)에 메서드·모듈 판독, Cargo 실행과 미검증의 경계를 기록했습니다.

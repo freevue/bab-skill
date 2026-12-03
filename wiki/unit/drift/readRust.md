@@ -38,6 +38,8 @@ Rust 판독 결과의 functions·types는 이름을 키로 한 Map입니다. 각
 usedNames는 직접 호출 이름의 Set입니다. tokenizeRust는 value·start·end 토큰 배열과 error를 반환합니다.
 syntaxFor는 extract·call·fields 함수를 반환합니다.
 
+비제네릭 inherent impl의 메서드는 소유타입::메서드로 식별합니다. self·&self·&mut self를 매개변수로 읽습니다. 외부 mod 선언과 그룹 use를 읽되 trait impl·inline mod·매크로 확장은 미검증입니다.
+
 ## 사용법
 
 ```javascript

@@ -9,6 +9,8 @@ type: index
 
 ## 정책
 
+- [Rust 검사 범위](policy/rust-verification.md)
+
 - [설계 판단의 근거](policy/design-decisions.md)
 
 - [운영 인계](policy/operational-handoff.md)
@@ -38,6 +40,8 @@ type: index
 
 ## 기능
 
+- [Rust 실행 검증](feature/rust-verification.md)
+
 - [설계 결정 기록](feature/design-decision-recording.md)
 
 - [운영 확인과 복구 인계](feature/operational-handoff.md)
@@ -66,6 +70,8 @@ type: index
 | [언어별 드리프트 검사](feature/drift-language-support.md) | 지원 범위·CLI·CI·감시 |
 
 ## 유닛
+
+- [checkRustProject](unit/rust/checkRustProject.md)
 
 - [readSpecSections](unit/baseline/readSpecSections.md)
 - [createSpecBaseline](unit/baseline/createSpecBaseline.md)
