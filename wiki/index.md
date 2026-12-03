@@ -9,6 +9,8 @@ type: index
 
 ## 정책
 
+- [스킬 판단 평가](policy/skill-evaluation.md)
+
 - [독립 인수와 반례](policy/independent-acceptance.md)
 
 - [업데이트 후보 준비](policy/release-preparation.md)
@@ -31,6 +33,8 @@ type: index
 | [언어별 형상 검사](policy/drift-language-support.md) | 언어 판정·미검증·종료·이슈 보존 |
 
 ## 기능
+
+- [스킬 판단의 반복 비교](feature/skill-evaluation.md)
 
 - [독립 인수 사례 검토](feature/independent-acceptance.md)
 

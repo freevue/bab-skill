@@ -137,3 +137,7 @@ type: log
 ## [2026-12-04] spec | #38 | 독립 인수와 반례
 
 - [정책](policy/independent-acceptance.md)과 [기능](feature/independent-acceptance.md)에 적용·자료 분리·미검증과 결과 재사용 기준을 기록했습니다.
+
+## [2026-12-04] spec | #39 | 스킬 판단 평가
+
+- [정책](policy/skill-evaluation.md)과 [기능](feature/skill-evaluation.md)에 고정 입력·평가표·반복·버전 비교와 중대한 실패 기준을 기록했습니다.
