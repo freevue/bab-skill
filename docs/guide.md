@@ -967,6 +967,12 @@ For contract changes that can affect access rights, money, or data integrity, de
 
 Use the [acceptance procedure](../plugins/bab/skills/sync/references/independent-acceptance.md).
 
+### Repeated skill evaluation
+
+For changes to permission, verification scope, or evidence decisions, compare relevant fixed cases. Keep the rubric from the evaluated agent and run each of two versions at least twice. Preserve actual responses. Do not offset serious failures with successes elsewhere. Record sample limits and differences in execution conditions. Do not infer overall quality gains from a small sample.
+
+[Evaluation procedure](../plugins/bab/skills/audit/references/skill-evaluation.md)
+
 ## Spec queue
 
 The queue selects decided issues in a fixed order and runs bab sync one issue at a time.
