@@ -133,3 +133,7 @@ type: log
 ## [2026-12-04] spec | #46 | 업데이트 후보 준비
 
 - [정책](policy/release-preparation.md)과 [기능](feature/release-preparation.md)에 통합·버전·게시 전 확인 기준을 기록했습니다.
+
+## [2026-12-04] spec | #38 | 독립 인수와 반례
+
+- [정책](policy/independent-acceptance.md)과 [기능](feature/independent-acceptance.md)에 적용·자료 분리·미검증과 결과 재사용 기준을 기록했습니다.

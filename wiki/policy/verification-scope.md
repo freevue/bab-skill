@@ -33,6 +33,8 @@ code: []
 
 공통 기준과 검증 기록의 형식은 [검증 계획과 실행 근거](../../plugins/bab/skills/sync/references/verification.md)에 있습니다.
 
+독립 인수의 적용·자료 분리·미검증은 [독립 인수 정책](independent-acceptance.md)을 따릅니다.
+
 ## 적용 기능
 
 | 기능 | 적용 규칙 |

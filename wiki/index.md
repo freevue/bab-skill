@@ -9,6 +9,8 @@ type: index
 
 ## 정책
 
+- [독립 인수와 반례](policy/independent-acceptance.md)
+
 - [업데이트 후보 준비](policy/release-preparation.md)
 
 - [확정 스펙의 내용 기준선](policy/spec-baselines.md)
@@ -29,6 +31,8 @@ type: index
 | [언어별 형상 검사](policy/drift-language-support.md) | 언어 판정·미검증·종료·이슈 보존 |
 
 ## 기능
+
+- [독립 인수 사례 검토](feature/independent-acceptance.md)
 
 - [업데이트 후보 통합](feature/release-preparation.md)
 
