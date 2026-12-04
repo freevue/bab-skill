@@ -94,6 +94,8 @@ Read the differences, then apply the changes that you need.
 
 ### Compatibility and versions
 
+v3.1.0 is an unpublished candidate with additional features and inspection fixes. Read the [release preparation](releases/v3.1.0.md) for scope, checks, update steps, and recovery. Existing skill names, statuses, wiki types, and existing inspection status codes remain unchanged.
+
 v3.0.0 removes `bab:simple-english`. Korean specs and wiki pages use the [Korean writing rules](../plugins/bab/skills/wiki/references/writing-rules.md).
 Callers of the removed skill must use the Korean documentation workflow. Read the [v3.0.0 release notes](releases/v3.0.0.md) for the changes and verification scope.
 Milestone management, Rust inspection, drift status codes, and JSON contracts keep the v2.1.0 behavior.
@@ -313,6 +315,28 @@ Distinguish direct execution, reuse, pending work, and unverified behavior. Keep
 Audit still compares the meaning of the contracts and code.
 The [shared verification rules (Korean)](../plugins/bab/skills/sync/references/verification.md) define the full criteria and record format.
 
+## Risk-based acceptance criteria
+
+Spec selects only security, performance, and recovery risks relevant to the change. Record one line explaining each excluded area.
+Documentation changes with no behavior impact do not need every risk target. Reuse existing project policies and agreed targets with their sources.
+
+| Relevant risk | Details to establish in the spec |
+| --- | --- |
+| Security | Protected data or behavior, actors, ownership, trust boundaries, and allowed or denied results |
+| Sensitive data storage or deletion | Required access conditions, retention period, deletion conditions, and verification method |
+| Performance | Measurement environment, dataset size, load, metric, unit, agreed target, and measurement method. Include conditions for percentiles and error rates. |
+| Data changes or recovery | Data integrity, intermediate failure states, acceptable interruption and loss, and verification method |
+
+A trust boundary is where trust in data or access permissions changes.
+Use `What` for protected behavior and targets. Use `How` for failure impact and verification conditions, and `Acceptance` for observable results linked to TCs.
+Ask specific questions about missing conditions. Distinguish illustrative values from actual agreements, and never mark unknown or illustrative targets as satisfied.
+
+Wiki connects the agreed conditions to policies, features, and TCs. Sync and audit compare each criterion with the actual inspection scope and environment.
+A successful full check does not prove criteria it did not cover. Reuse valid records with the same scope, inputs, and environment under existing rules.
+
+Do not install tools as a bundle. Load tests, recovery actions, and access to operational data follow the existing authorization scope.
+Distinguish skill questions and contract writing from product verification. Read the [shared procedure and illustrative examples (Korean)](../plugins/bab/skills/wiki/references/risk-based-acceptance.md).
+
 ## Spec example
 
 Open a GitHub issue with the spec template, or ask the agent to create one.
@@ -405,6 +429,47 @@ When an issue closes, CI removes its `status:*` labels.
 - Leave a comment with the reason for each state change. The issue timeline records the spec's history.
 - Keep exact implementation contracts in the wiki and local rules. Linked PRs record actual additions, changes, deletions, and verification results.
 - Commit in this order: wiki, failing tests, code. Readers see the spec, test criteria, and implementation in sequence.
+
+### Spec baselines
+
+A baseline records a SHA-256 hash for each section of the decided issue body. It does not certify identity or prevent tampering.
+For a new or renewed decision, first put the agreed changes in the body. Then create the record:
+
+```bash
+node <plugin root>/skills/spec/scripts/spec-baseline.mjs create <body file>
+```
+
+Put the full output and decision reason in one comment file. Post it with `gh issue comment <N> --repo <OWNER/REPO> --body-file <file>`.
+To decide again, change to `status:proposed`, add a new reason and baseline comment, then change to `status:decided`. Keep earlier records.
+These label events recheck open PRs at the same SHA. Resuming from `status:in-progress` to `status:decided` keeps the existing baseline.
+
+The check compares the content and order of Why, What, How, Wiki, and Acceptance. It excludes Type, Priority, labels, and ordinary progress comments.
+English and older Korean headings, line endings, and blank lines at the edges are normalized. Internal spaces, code, links, and condition values are preserved.
+The latest record from an author with verified write permission is checked. Sync and audit separately report later decision comments that require a new decision.
+
+```bash
+node <plugin root>/skills/spec/scripts/spec-baseline.mjs check <OWNER/REPO> <N>
+```
+
+| Exit code | Result | Meaning |
+| --- | --- | --- |
+| `0` | `match` | The current body matches the decision record. |
+| `1` | `changed` or `missing` | Changed content or a missing required record blocks progress. |
+| `2` | `error` | Input, configuration, lookup, or record error. An older record cannot turn this into a pass. |
+| `3` | `legacy` | Keep the existing label gate. Report the missing baseline and unverified content comparison separately. |
+
+After a supporting checker and workflow are installed, activate required records through `.bab/spec-baselines.json` on the default branch.
+The timestamp below is an example. Set `requiredSince` to the actual adoption boundary as a UTC ISO timestamp.
+
+```json
+{"version": 1, "requiredSince": "2026-12-03T00:00:00Z"}
+```
+
+The checker reads configuration at a fixed default-branch SHA. It does not trust configuration from the PR changes.
+Issues created or newly decided after the boundary require a record. Existing issues do not need a bulk renewal of their decisions.
+Without configuration, or for decisions before adoption, a missing record is legacy. An existing record is checked regardless of adoption.
+
+Read the [spec procedure (Korean)](../plugins/bab/skills/spec/SKILL.md#확정-내용-기준선) and [baseline policy (Korean)](../wiki/policy/spec-baselines.md) for the exact rules.
 
 ## Wiki structure
 
@@ -745,10 +810,10 @@ GitHub Actions runs the same rules when an agent skips an inspection or a person
 | Event | Inspection or action | Failure condition or result |
 | --- | --- | --- |
 | PR opened, edited, pushed, or relabeled | Issue link | Without `no-spec`, link a real issue with `Closes #N` or `Refs #N`. HTML comments and fenced or inline code are excluded. |
-| Same PR events | Decision gate | A `Closes` issue must be open and carry `status:decided` or `status:in-progress`. Otherwise, the gate fails. |
+| Same PR events | Decision gate | A `Closes` issue must be open and carry `status:decided` or `status:in-progress`. Baseline results `changed`, `missing`, and `error` also fail. Report legacy separately. |
 | Same PR events | Contract match and document completeness | Run `drift-check` on base and PR. New mismatches, missing details, or deletion of an existing `wiki/index.md` fail. String contents are not declarations. |
 | Same PR events | Document quality report | List new prose findings in the Actions summary. Findings are advisory. An execution error fails the check. |
-| Issue `status:*` label changed, closed, or reopened | Open PR reinspection | Read current issue states and update `bab / issue gate` on linked PRs' latest commits. |
+| Issue body edited, `status:*` label changed, closed, or reopened | Open PR reinspection | Read the current body and state. Update `bab / issue gate` on linked PRs, including the same SHA. |
 | Issue opened or edited | Priority synchronization | Set `P0` to `P3` labels from `# Priority`. |
 | Issue closed | Status cleanup | Remove `status:*` labels. |
 
@@ -848,9 +913,11 @@ The code path extension selects the implementation language.
 `.js`, `.mjs`, `.cjs`, and `.jsx` select JavaScript. `.ts`, `.mts`, `.cts`, and `.tsx` select TypeScript.
 `.rs` selects Rust. The checker compares supported top-level functions and structs, parameters, return types, fields, and direct calls.
 Generics, lifetimes, where clauses, and nested comments use a Rust-specific token reader.
-Unsupported Rust syntax produces `unsupported-syntax`. This includes impl, traits, enums, tuple structs, macros, and conditional attributes.
+
+The reader also supports external mod declarations, grouped use, non-generic inherent impl methods, and receivers with known explicit types. Unsupported Rust syntax produces `unsupported-syntax`. This includes trait or generic impl blocks, traits, enums, tuple structs, macros, and conditional attributes.
 The checker does not compile Rust or verify behavior. Read the [Rust contract](../wiki/feature/drift-language-support.md#rust-지원-범위) for the exact boundary.
 A feature implemented only by skill documents uses `code: []` and keeps links to its composing skills.
+
 Other extensions and extensionless paths have an unknown language.
 Normalize code fence aliases, letter case, and surrounding whitespace before comparison.
 An unlabeled fence inherits a language only when every code path has the same known language.
@@ -881,6 +948,8 @@ The reporter preserves unverified targets, synchronizes checked targets, and ret
 
 ### Issue creation and updates
 
+New monitoring issues use `버그` in `# Type`. Existing issues with the `drift` label may keep the older `드리프트` type and their existing body.
+
 - Create one issue per page or code file. In existing open issues, update only automated results. Preserve the person's approach and body text.
 - Add `현재 드리프트 검사 결과` once to issues from older versions. Use the spec form and labels `status:proposed`, `P2`, and `drift`.
 - A person or agent chooses the approach. After deciding to match code to wiki, use `/bab:sync`. Wiki changes need a spec-change reason comment.
@@ -895,6 +964,34 @@ The reporter preserves unverified targets, synchronizes checked targets, and ret
 > Inspect only regular code files inside the repository.
 
 ---
+
+### Independent acceptance and counterexamples
+
+For contract changes that can affect access rights, money, or data integrity, define inputs and expected results from an agreed contract before reading the implementation. Record the source version and test relevant allowed, denied, and failure cases. Disclose artifacts already read and the limits of reviewer, artifact, and expectation separation. Missing or conflicting evidence remains unverified. Small local edits do not require another reviewer or approval.
+
+Use the [acceptance procedure](../plugins/bab/skills/sync/references/independent-acceptance.md).
+
+### Repeated skill evaluation
+
+For changes to permission, verification scope, or evidence decisions, compare relevant fixed cases. Keep the rubric from the evaluated agent and run each of two versions at least twice. Preserve actual responses. Do not offset serious failures with successes elsewhere. Record sample limits and differences in execution conditions. Do not infer overall quality gains from a small sample.
+
+[Evaluation procedure](../plugins/bab/skills/audit/references/skill-evaluation.md)
+
+### Operational handoff
+
+For changes that affect operations, link the target environment and version, post-deployment checks, observation period, failure criteria, recovery steps, and owners in the PR. Ask about missing values and state limits for irreversible data changes. Record implementation checks and current operational acceptance separately. Distinguish pending deployment, missing execution permission, and missing evidence. For changes without operational impact, record one reason.
+
+[Handoff procedure](../plugins/bab/skills/wiki/references/operational-handoff.md)
+
+### Design decision evidence
+
+For important contract, storage, permission, or shared-structure decisions, record actual alternatives, the choice, accepted drawbacks, and review conditions in the existing Why and How. Separate facts from assumptions and unmeasured claims. Explain constraints when only one option is viable. Link current constraints and review conditions in wiki policies. A review condition triggers a proposal, not an automatic policy or code change. Small local edits need no separate design document or approval.
+
+[Design decision procedure](../plugins/bab/skills/wiki/references/design-decisions.md)
+
+### Native Rust checks
+
+For native Cargo fmt, clippy, and test checks, use the [Rust execution procedure](../plugins/bab/skills/audit/references/rust-verification.md). Invoke it explicitly with existing tools and a lockfile. It does not install tools or download dependencies. Cargo success does not clear unverified wiki relationships or establish operational acceptance.
 
 ## Spec queue
 
@@ -938,14 +1035,16 @@ If any page fails, selection ends with an error. It does not choose work from a 
 
 | Order | Rule |
 | --- | --- |
-| 1 | Select open `status:decided` issues. Exclude `blocked` issues. |
+| 1 | Select open issues whose only status label is `status:decided`. Exclude `blocked` issues. |
 | 2 | Wait when unblocked open `status:in-progress` issues reach the limit, which defaults to 1. |
-| 3 | Skip candidates whose `# Wiki` paths overlap work in progress. Protect blocked in-progress issue paths too. |
+| 3 | Normalize `# Wiki` paths from the actual body and skip candidates that overlap work in progress. Protect blocked in-progress issue paths too. |
 | 4 | Sort by priority from `P0` to `P3`, then oldest first. Issues without a priority label come last. |
 
 > [!IMPORTANT]
 > The default limit is one unblocked issue in progress.
 > To change it, pass `--max-in-progress N`.
+
+Headings, priorities, and Wiki paths inside code fences or HTML comments are examples and are excluded. Candidates with no paths or paths outside wiki are skipped with a reason. Invalid protected paths in work in progress stop the query with an error.
 
 ### Stopping and `blocked`
 
@@ -1106,7 +1205,7 @@ For example, ask the agent to document the existing code in `src/page`.
 `/bab:sync` does not change the spec during implementation.
 
 1. A person or agent records the changed spec in the issue body and comments under `/bab:spec` rules.
-2. Mark the issue as decided again.
+2. Change to `status:proposed`, add a new reason and baseline, then change to `status:decided`.
 3. Run `/bab:sync` again. It starts with wiki updates on the same branch.
 
 For a closed issue, first leave a reason comment and reopen it.
@@ -1185,6 +1284,7 @@ Caller workflows in other repositories refer to the latest tag.
 | v2.0.1 | Repository inspection cleanup | Pins regression test discovery and checks plugin and workflow version references. Plugin behavior and public contracts do not change. |
 | v2.1.0 | Optional milestones | Groups existing specs by goal and connects spec, sync, and issues to the current goal. Preserves existing decisions and workflows before adoption. |
 | v3.0.0 | Public skill and document inspection | Removes `bab:simple-english`, uses Korean writing rules in spec, wiki, sync, and audit, and reports new prose findings on PRs. |
+| v3.1.0 candidate | Acceptance and Rust checks | Adds baselines, risk and independent acceptance, repeated evaluation, operational and design records, input fixes, and Cargo checks. Not published. |
 
 If a repository uses v0.6.0, update it to v0.6.1 or later.
 Version v0.6.0 has a bug with fields separated by newlines.

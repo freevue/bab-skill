@@ -4,13 +4,15 @@
   <p>Plan a change with an agent, then implement and review it.</p>
   <p>Claude Code · Codex · GitHub Actions</p>
   <p><a href="README.md">English</a> · <a href="README.ko.md">한국어</a></p>
-  <p><a href="docs/releases/v3.0.0.md">v3.0.0</a> · <a href="https://github.com/freevue/bab-skill/releases/tag/v2.1.0">v2.1.0</a> · <a href="LICENSE">MIT</a></p>
+  <p><a href="docs/releases/v3.1.0.md">v3.1.0 candidate</a> · <a href="https://github.com/freevue/bab-skill/releases/tag/v2.1.0">v2.1.0</a> · <a href="LICENSE">MIT</a></p>
 </div>
 
 bab is a set of agent skills for development work.
 Record the change in a GitHub issue. Keep implementation contracts in the repository's `wiki/`. Review code changes and test results in a pull request (PR).
 
 [Install](#install) · [Quick start](#quick-start) · [Milestones](#milestones) · [Change history](docs/guide.md#change-history) · [Detailed guide](docs/guide.md)
+
+[v3.1.0 candidate](docs/releases/v3.1.0.md) adds spec baselines, risk and independent acceptance, repeated skill evaluation, operational and design records, and Rust checks. It is not published. Update installations after the release is available.
 
 [v3.0.0](docs/releases/v3.0.0.md) adds Korean documentation rules and PR prose reports. It removes the `bab:simple-english` skill.
 
@@ -68,6 +70,8 @@ If the list is empty, return an empty list. Ask me about any missing decisions.
 
 The agent asks about missing decisions and records the change in an issue. This agreed change is the spec.
 
+Define relevant security, performance, and recovery targets with [risk-based acceptance criteria](docs/guide.md#risk-based-acceptance-criteria).
+
 ### 3. Review and approve the spec
 
 Read the issue to make sure that it describes the behavior you want. Replace the example number `#12` with the actual issue number.
@@ -77,6 +81,8 @@ If you agree, send the request below. If you want changes, update the issue firs
 I approve the page-number behavior in issue #12.
 Use bab:spec to record the reason and mark the issue as decided.
 ```
+
+[Spec baselines](docs/guide.md#spec-baselines) distinguish the decided body from later changes.
 
 ### 4. Build and review the PR
 

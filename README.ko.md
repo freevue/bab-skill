@@ -4,13 +4,15 @@
   <p>에이전트와 바꿀 동작을 정하고, 구현과 검증까지 진행합니다.</p>
   <p>Claude Code · Codex · GitHub Actions</p>
   <p><a href="README.md">English</a> · <a href="README.ko.md">한국어</a></p>
-  <p><a href="docs/releases/v3.0.0.md">v3.0.0</a> · <a href="https://github.com/freevue/bab-skill/releases/tag/v2.1.0">v2.1.0</a> · <a href="LICENSE">MIT</a></p>
+  <p><a href="docs/releases/v3.1.0.md">v3.1.0 후보</a> · <a href="https://github.com/freevue/bab-skill/releases/tag/v2.1.0">v2.1.0</a> · <a href="LICENSE">MIT</a></p>
 </div>
 
 bab은 개발 작업에 쓰는 에이전트 스킬 모음입니다.
 바꿀 내용은 GitHub 이슈에 적습니다. 구현 기준은 저장소 안의 `wiki/`에 둡니다. 코드 변경과 검증 결과는 PR에서 확인합니다.
 
 [설치](#설치) · [빠른 시작](#빠른-시작) · [마일스톤](#마일스톤) · [변경 이력](docs/guide.ko.md#변경-이력) · [상세 가이드](docs/guide.ko.md)
+
+[v3.1.0 후보](docs/releases/v3.1.0.md)는 확정 내용 추적, 위험·독립 인수, 판단 반복 평가, 운영·설계 기록과 Rust 검사를 보완합니다. 아직 게시 전이며 설치 업데이트는 릴리스 공개 후 진행합니다.
 
 [v3.0.0](docs/releases/v3.0.0.md)은 한글 문서 규칙과 PR 문장 품질 리포트를 추가하고 `bab:simple-english` 스킬을 제거합니다.
 
@@ -70,6 +72,8 @@ bab:spec으로 이를 고치는 이슈를 등록해줘. 중요도는 P1이야.
 
 에이전트가 확인할 내용을 질문하고 이슈에 정리합니다. 이슈에 정한 변경 내용을 스펙이라고 부릅니다.
 
+관련 보안·성능·복구 목표는 [위험별 완료 기준](docs/guide.ko.md#위험별-완료-기준)으로 구체화합니다.
+
 ### 3. 내용 확인하고 확정하기
 
 이슈의 내용이 원하는 동작과 같은지 읽습니다. 아래의 `#12`는 예시이므로 실제 생성된 이슈 번호로 바꿉니다.
@@ -79,6 +83,8 @@ bab:spec으로 이를 고치는 이슈를 등록해줘. 중요도는 P1이야.
 이슈 #12의 페이지 번호 처리에 동의해.
 bab:spec으로 사유를 기록하고 이슈를 확정해줘.
 ```
+
+[확정 내용 기준선](docs/guide.ko.md#확정-내용-기준선)으로 확정한 본문과 이후 변경을 구분합니다.
 
 ### 4. 구현하고 PR 확인하기
 

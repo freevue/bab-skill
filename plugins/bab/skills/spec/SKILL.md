@@ -15,9 +15,17 @@ description: GitHub 이슈의 스펙을 작성하거나 확인합니다. 사용�
 새 스펙은 목표에 맞는 소속을 정하고 기존 이슈의 소속은 보존합니다. 소속만으로 확정하지 않습니다.
 설정이 없으면 기존 절차를 유지합니다. 설정 오류를 비활성으로 숨기지 않습니다.
 
+스펙을 구체화할 때 [위험별 완료 기준](../wiki/references/risk-based-acceptance.md)을 적용합니다.
+관련 위험만 선택하고 비적용 이유는 한 줄로 남깁니다. 기존 `What`·`How`·`Acceptance`에 합의한 목표와 검증 조건을 적습니다.
+기존 정책과 목표를 재사용하며 미정 조건은 질문합니다. 가상값으로 완료 기준을 채우지 않습니다.
+
 UI 동작이나 관계·분기를 시각화해 합의할 때는 wiki의 [시각화 기준](../wiki/references/visualization.md#spec에서-확인)을 읽습니다.
 필요한 관점만 고르고 빠진 결정을 질문합니다. 그림은 초안과 근거를 표시하고 합의한 관찰 결과를 완료 기준에 적습니다.
 이 단계에서 대상 wiki와 구현을 바꾸지 않습니다. wiki 반영은 확정 후 sync에서 진행합니다.
+
+권한·금전·무결성 계약의 변경이면 [독립 인수 기준](../sync/references/independent-acceptance.md)으로 구현에서 추출하지 않은 기대 결과의 근거를 준비합니다.
+
+영향·변경 비용이 큰 설계는 [설계 선택과 재검토](../wiki/references/design-decisions.md)를 기존 Why·How에 기록합니다. 실제 대안·선택 이유·단점·재검토 조건과 사실·가정을 구분합니다.
 
 ## 스펙 필수 항목
 
@@ -65,7 +73,10 @@ gh issue create --repo <OWNER/REPO> --title "[스펙]: <제목>" --body-file <�
 ```
 
 본문은 [이슈 템플릿](../setup/assets/ISSUE_TEMPLATE/spec.md)과 같은 영어 h1 섹션을 씁니다. `# Type`, `# Why`, `# What`, `# How`, `# Priority`, `# Wiki`, `# Acceptance`입니다. 섹션 내용은 한글로 씁니다.
-`# Type`은 템플릿의 `기능`·`정책`·`버그`·`개선` 중 하나를 씁니다.
+
+`# Type`은 템플릿의 `기능`·`정책`·`버그`·`개선` 중 하나를 씁니다. 새 감시 이슈는 `버그`로 등록합니다.
+
+`drift` 라벨이 붙은 기존 이슈의 `드리프트` 종류는 과거 형식으로 허용하며 종류만 고치려고 본문을 다시 쓰지 않습니다.
 외부 연결이 있을 때만 `# Links`를 추가합니다. 연결 설정은 외부 이슈의 생성·수정 권한을 부여하지 않습니다.
 원본 이슈를 등록한 뒤 [외부 변경 요청](../link/references/spec-links.md#외부-변경-요청)을 진행합니다.
 실제 원본 번호로 중복을 검색하고 승인 범위에서 외부 이슈를 등록·연결합니다. 기존 계약으로 충분하면 계약 참조만 남깁니다.
@@ -85,7 +96,8 @@ gh issue create --repo <OWNER/REPO> --title "[스펙]: <제목>" --body-file <�
 
 | 지시 | 순서 |
 | --- | --- |
-| 확정 | 필수 항목이 빠졌으면 사용자에게 누락을 알립니다. 모두 있으면 확정 코멘트 후 `status:proposed`를 `status:decided`로 바꿉니다 |
+| 확정 | 필수 항목이 빠졌으면 누락을 보고합니다. 모두 있으면 아래 기준선 절차로 사유·기록을 남긴 뒤 `status:proposed`를 `status:decided`로 바꿉니다 |
+| 재확정 | 변경 이유를 남기고 `status:proposed`로 전이 → 합의한 본문 반영 → 새 사유·기준선 코멘트 → `status:decided`로 전이 |
 | 취소 | 사유 코멘트 → `gh issue close <N> --reason "not planned"` → `status:*` 라벨 제거 |
 | 재오픈 | 바뀐 스펙을 본문에 반영 → 사유 코멘트 → `gh issue reopen <N>` → `status:*` 라벨을 `status:proposed` 하나로 맞춥니다. 사용자가 다시 확정을 지시하면 위의 확정 순서를 따릅니다 |
 | 수동 완료 | 사유 코멘트 → `gh issue close <N> --reason completed` |
@@ -99,3 +111,41 @@ gh issue create --repo <OWNER/REPO> --title "[스펙]: <제목>" --body-file <�
 - 사유: {한 문장}
 - 근거: {관련 코멘트·PR 링크}
 ```
+
+### 확정 내용 기준선
+
+기준선은 확정한 본문의 섹션별 SHA-256 기록입니다. 작성자 신원이나 위변조 방지를 보증하는 서명은 아닙니다.
+새 확정과 재확정에서는 합의한 후속 코멘트를 본문에 반영한 뒤 다음 명령을 실행합니다.
+
+```bash
+node <이 스킬 폴더>/scripts/spec-baseline.mjs create <본문 파일>
+```
+
+출력 전체를 위 사유와 같은 코멘트 파일에 넣습니다. 본문이 준비한 파일과 같은지 확인하고 다음 명령으로 기록합니다.
+
+```bash
+gh issue comment <N> --repo <OWNER/REPO> --body-file <사유와 기준선 파일>
+```
+
+기록 후 `status:proposed`를 `status:decided`로 바꿉니다. 재확정은 이전 기록을 수정하지 않고 새 코멘트를 추가합니다.
+재확정의 proposed → 새 코멘트 → decided 순서는 열린 PR의 같은 SHA를 재검사하게 합니다.
+중단한 작업의 `status:in-progress` → `status:decided` 재개는 새 확정이 아니며 기존 기준선을 유지합니다.
+
+```bash
+node <이 스킬 폴더>/scripts/spec-baseline.mjs check <OWNER/REPO> <N>
+```
+
+| 종료 코드 | 결과 | 판단 |
+| --- | --- | --- |
+| `0` | `match` | 확정 본문과 일치합니다 |
+| `1` | `changed` · `missing` | 본문을 확인하고 새 기록·상태 전이로 재확정합니다 |
+| `2` | `error` | 입력·설정·기록·조회 오류입니다. 통과로 처리하지 않습니다 |
+| `3` | `legacy` | 기준선 미등록·내용 비교 미검증입니다. 기존 라벨 게이트를 적용합니다 |
+
+기본 브랜치의 고정 SHA에서 `.bab/spec-baselines.json`을 읽습니다. PR 변경본의 설정은 신뢰하지 않습니다.
+도입 전 이슈라도 기록이 있으면 비교합니다. 기록 없는 이슈는 도입 경계 이후 생성·새 확정 여부로 필수 기록과 legacy를 구분합니다.
+설정과 기록이 모두 없으면 legacy입니다.
+
+Why·What·How·Wiki·Acceptance의 내용과 순서를 비교하며 Type·Priority·라벨·일반 진행 코멘트는 제외합니다.
+쓰기 권한을 확인한 작성자의 최신 기록을 검사합니다. 잘못된 최신 기록을 이전 기록으로 대신하지 않습니다.
+후속 결정 코멘트의 의미는 자동 비교하지 않습니다. 본문과 다르면 합의 내용을 반영하고 재확정합니다.

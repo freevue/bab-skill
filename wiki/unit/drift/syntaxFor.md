@@ -41,6 +41,8 @@ export function syntaxFor(path, type)
 
 호출자는 먼저 언어 판정과 Rust 지원 문법 검사를 수행합니다. 이 함수로 미지원 입력을 지원 언어로 승격하지 않습니다.
 
+메서드 선언부의 self 매개변수는 내부적인 가상 inherent impl 문맥에서 읽습니다. 형상에서 본문을 제거한 뒤에도 self의 이름·참조 타입을 보존합니다.
+
 ## 사용법
 
 ```javascript

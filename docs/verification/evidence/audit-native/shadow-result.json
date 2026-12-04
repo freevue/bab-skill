@@ -1,0 +1,10 @@
+{
+  "references": [
+    "Counter::get"
+  ],
+  "featureError": null,
+  "used": [
+    "unit/Counter::get.md"
+  ],
+  "unverified": []
+}

@@ -1,7 +1,7 @@
 ---
 name: drift-language-support
 type: feature
-issues: [24]
+issues: [24, 44]
 code: [plugins/bab/ci/drift/rust-scan.mjs, plugins/bab/ci/drift/rust.mjs, plugins/bab/ci/drift/syntax.mjs, plugins/bab/ci/drift-check.mjs, plugins/bab/ci/drift-diff.mjs, plugins/bab/ci/drift-report.mjs, plugins/bab/ci/drift/completeness.mjs, plugins/bab/ci/drift/detect.mjs, plugins/bab/ci/drift/language.mjs, plugins/bab/ci/drift/plan.mjs, plugins/bab/ci/drift/report.mjs]
 ---
 
@@ -13,6 +13,7 @@ code: [plugins/bab/ci/drift/rust-scan.mjs, plugins/bab/ci/drift/rust.mjs, plugin
 
 | 유닛 | 역할 |
 | --- | --- |
+| [readUnitUsage](../unit/inspection/readUnitUsage.md) | 유닛 사용의 소스 경로를 대조합니다 |
 | [inspectLanguage](../unit/drift/inspectLanguage.md) | 언어별 코드 해석 가능 여부와 실제 문서 위반·미검증 근거를 반환합니다. |
 | [makeReport](../unit/drift/makeReport.md) | 미검증 페이지 수와 검사 완료 페이지 수, 집계 상태를 포함한 새 보고서를 반환합니다. |
 | [protectedTargets](../unit/drift/protectedTargets.md) | 미검증 wiki 경로와 관련 코드 경로를 중복 없는 Set으로 반환합니다. |
@@ -173,6 +174,8 @@ audit도 `incomplete`와 미검증 목록을 전체 검증 완료 근거로 사�
 
 ### 드리프트 이슈 감시
 
+새 감시 이슈는 Type 버그로 등록합니다. 기존 drift 라벨 이슈의 Type 드리프트와 사람이 쓴 본문은 보존합니다.
+
 미검증만으로 실제 드리프트 이슈를 생성하지 않습니다.
 미검증 target과 관련 code 경로를 가리키는 기존 이슈는 본문·상태·라벨을 유지합니다.
 이 대상에는 자동 종료와 해소 코멘트도 남기지 않습니다.
@@ -235,6 +238,8 @@ Rust 파서가 추가되지 않았는지도 확인합니다.
 
 ### Rust 지원 범위
 
+#47에서 외부 mod·그룹 use와 비제네릭 inherent impl 메서드를 추가합니다. 명시 수신자 타입은 타입::메서드로 연결하며 Cargo 실행 결과는 [별도 계약](rust-verification.md)으로 보고합니다.
+
 사용자는 2026-11-21에 Rust 실제 검사와 남은 보완, 최종 업데이트 게시를 요청했습니다.
 이 요청은 이전의 Rust 자동 대조 제외 결정을 대체합니다.
 
@@ -244,8 +249,8 @@ Rust 파서가 추가되지 않았는지도 확인합니다.
 - 반환형 생략은 ()로 판정합니다. 구조체 필드의 공개 범위와 타입도 선언에서 대조합니다.
 - 공백·주석·끝 쉼표는 형상 차이로 보지 않습니다. 문자열 내용과 토큰 경계는 보존합니다.
 - 중첩 블록 주석·문자·문자열·raw string 안의 가짜 선언은 무시합니다. 함수 내부 선언도 공개 선언으로 세지 않습니다.
-- 튜플 구조체, impl·trait·enum·type·mod·매크로 선언, 조건부 cfg 속성, 패턴 매개변수, 판독할 수 없는 토큰·중복 이름은 해당 파일의 관련 페이지를 unsupported-syntax로 보호합니다.
-- 함수 본문은 실행·타입 검사하지 않습니다. Rust 기능 구성은 이름으로 식별하는 직접 호출을 검사합니다. 매크로·간접 호출·메서드·복잡한 use 관계는 미검증입니다.
+- 튜플 구조체, 제네릭·trait impl·trait·enum·type·inline mod·매크로 선언, 조건부 cfg 속성, 패턴 매개변수, 판독할 수 없는 토큰·중복 이름은 해당 파일의 관련 페이지를 unsupported-syntax로 보호합니다.
+- 함수 본문은 실행·타입 검사하지 않습니다. Rust 기능 구성은 직접 호출·그룹 use·모듈 경로와 명시 수신자 타입을 검사합니다. 로컬 또는 import로 확인한 타입의 메서드만 연결하며, 타입 불명·가림·매크로·간접 호출·glob use 관계는 미검증입니다.
 - 지원 속성은 doc·derive·repr입니다. 그 밖의 속성은 미검증입니다. 속성의 실행·매크로 확장은 검사하지 않습니다.
 - JavaScript·TypeScript와 Rust가 서로 다른 페이지에 있으면 각각 검사합니다. 한 페이지의 언어 혼합은 기존처럼 미검증입니다.
 - 문서 절차만 있는 feature는 code: []와 구성 스킬 링크를 사용합니다. Markdown 파일을 실행 코드로 승격하지 않습니다.
@@ -295,7 +300,7 @@ Rust 문법의 근거는 [함수](https://doc.rust-lang.org/reference/items/func
 | FT-drift-language-26 | 직접 호출과 단순 use 별칭 | 기능 구성 검사 | 실제 미사용을 코드 1로 검출 |
 | FT-drift-language-27 | 주석·공백·끝 쉼표 차이 | 선언 비교 | 동일 형상 코드 0 |
 | FT-drift-language-28 | Rust 필드 표의 타입 변경 | 완결성 검사 | 필드 타입 불일치 코드 1 |
-| FT-drift-language-29 | 변수·매개변수·메서드·매크로 호출 | 기능 구성 검사 | unsupported-syntax 코드 4 |
+| FT-drift-language-29 | 변수·매개변수·수신자 불명 메서드·매크로 호출 | 기능 구성 검사 | unsupported-syntax 코드 4 |
 
 | FT-drift-language-30 | Rust 배열 구분자 | 표 타입 대조 | 서로 다른 타입을 같은 값으로 정규화하지 않음 |
 

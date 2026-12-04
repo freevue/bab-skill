@@ -76,7 +76,7 @@ for (const [label, edits, kind] of [
   })
 }
 
-for (const source of ['pub struct Tuple(pub String);', 'impl Record { pub fn sample() {} }', '#[cfg(test)] pub fn sample() {}',
+for (const source of ['pub struct Tuple(pub String);', 'impl View for Record { pub fn sample() {} }', '#[cfg(test)] pub fn sample() {}',
   'pub fn sample((value, other): (String, String)) {}', 'pub enum Record { Value }', 'pub mod nested { pub fn sample() {} }',
   'macro_rules! sample { () => {} }', '/* unclosed', 'pub fn sample() {', `${rust.source} ${rust.source}`]) {
   test(`FT-drift-language-24 UT-readRust-02 UT-syntaxFor-02: 지원 밖 문법은 미검증 ${source}`, (context) => {
@@ -100,7 +100,8 @@ test('FT-drift-language-25: 다른 페이지의 TypeScript와 Rust를 함께 검
 test('FT-drift-language-26: Rust 직접 호출의 기능 구성 누락을 검출한다', (context) => {
   const sample = fixture(context)
   sample.add(rust)
-  const unit = readFileSync(join(sample.directory, 'wiki/unit/sample.md'), 'utf8')
+  const unit = readFileSync(join(sample.directory, 'wiki/unit/sample.md'), 'utf8').replace('src/sample.rs', 'src/lib.rs')
+  sample.write('src/lib.rs', rust.source)
   sample.write('wiki/unit/sample.md', unit.replace('## 사용처\n해당 없음', '## 사용처\n[기능](../feature/app.md)'))
   sample.write('src/app.rs', 'use crate::sample as call; fn app() { call(String::new()); }')
   const feature = '---\nname: app\ntype: feature\ncode: [src/app.rs]\n---\n## 구성 유닛\n[함수](../unit/sample.md)\n## 흐름\n1. 호출합니다.\n## 관련 정책\n해당 없음\n## TC\n| ID | 조건 |\n| --- | --- |\n| FT-app-01 | 호출 |'

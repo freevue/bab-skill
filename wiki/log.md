@@ -112,3 +112,44 @@ type: log
 - [diffProse](unit/prose/diffProse.md)에 새 위반의 비교 키, 중복과 파일 경계를 정의했습니다.
 - [한글 문서 정책](policy/document-writing.md)에 기존 위반과 실행 오류의 처리 기준을 연결했습니다.
 - 내용이 같은 문서의 재검사와 코드 울타리 판독의 반복 복사를 제거했습니다.
+
+## [2026-12-03] spec | #36 | 확정 스펙의 내용 기준선
+
+- [정책](policy/spec-baselines.md)에 비교·도입·구형 이슈·오류의 경계를 기록했습니다.
+- [기능](feature/spec-baseline-check.md)과 기준선 유닛 5개의 계약·TC를 정의했습니다.
+- 확정 코멘트·CLI·sync·PR 재검사를 같은 기준에 연결합니다.
+
+## [2026-12-03] spec | #37 | 위험별 완료 기준
+
+- [정책](policy/risk-based-acceptance.md)에 관련 위험 선택·목표·측정 조건·미정·가상값·실행 근거의 경계를 기록했습니다.
+- [기능](feature/risk-based-acceptance.md)에 spec·wiki·sync·audit의 흐름과 FT-risk-01~08을 정의했습니다.
+- [검증 범위](policy/verification-scope.md)에 전체 검사 성공과 위험 기준의 충족을 구분하는 규칙을 연결했습니다.
+
+## [2026-12-04] spec | #44 | 검사 입력·심볼·큐 판정 보정
+
+- [정책](policy/inspection-inputs.md)과 [기능](feature/inspection-inputs.md)에 판독 경계와 반례 TC를 정의했습니다.
+- 공용 Markdown·사용 관계 유닛과 기존 중요도·공개 문서·Rust·큐 계약을 보정했습니다.
+
+## [2026-12-04] spec | #46 | 업데이트 후보 준비
+
+- [정책](policy/release-preparation.md)과 [기능](feature/release-preparation.md)에 통합·버전·게시 전 확인 기준을 기록했습니다.
+
+## [2026-12-04] spec | #38 | 독립 인수와 반례
+
+- [정책](policy/independent-acceptance.md)과 [기능](feature/independent-acceptance.md)에 적용·자료 분리·미검증과 결과 재사용 기준을 기록했습니다.
+
+## [2026-12-04] spec | #39 | 스킬 판단 평가
+
+- [정책](policy/skill-evaluation.md)과 [기능](feature/skill-evaluation.md)에 고정 입력·평가표·반복·버전 비교와 중대한 실패 기준을 기록했습니다.
+
+## [2026-12-04] spec | #40 | 운영 확인과 복구 인계
+
+- [정책](policy/operational-handoff.md)과 [기능](feature/operational-handoff.md)에 적용·환경·확인·복구와 구현·운영 인수의 분리 기준을 기록했습니다.
+
+## [2026-12-04] spec | #41 | 설계 결정 기록
+
+- [정책](policy/design-decisions.md)과 [기능](feature/design-decision-recording.md)에 적용·대안·가정·현재 제약과 재검토 기준을 기록했습니다.
+
+## [2026-12-04] spec | #47 | Rust 형상과 실행 검증
+
+- [정책](policy/rust-verification.md)과 [기능](feature/rust-verification.md)에 메서드·모듈 판독, Cargo 실행과 미검증의 경계를 기록했습니다.

@@ -9,6 +9,24 @@ type: index
 
 ## 정책
 
+- [Rust 검사 범위](policy/rust-verification.md)
+
+- [설계 판단의 근거](policy/design-decisions.md)
+
+- [운영 인계](policy/operational-handoff.md)
+
+- [스킬 판단 평가](policy/skill-evaluation.md)
+
+- [독립 인수와 반례](policy/independent-acceptance.md)
+
+- [업데이트 후보 준비](policy/release-preparation.md)
+
+- [확정 스펙의 내용 기준선](policy/spec-baselines.md)
+
+- [위험별 완료 기준](policy/risk-based-acceptance.md)
+
+- [검사 입력의 판독](policy/inspection-inputs.md)
+
 | 페이지 | 설명 |
 | --- | --- |
 | [검증 범위](policy/verification-scope.md) | 핫픽스 검증 선택·전체 확대·결과 재사용 |
@@ -22,6 +40,24 @@ type: index
 
 ## 기능
 
+- [Rust 실행 검증](feature/rust-verification.md)
+
+- [설계 결정 기록](feature/design-decision-recording.md)
+
+- [운영 확인과 복구 인계](feature/operational-handoff.md)
+
+- [스킬 판단의 반복 비교](feature/skill-evaluation.md)
+
+- [독립 인수 사례 검토](feature/independent-acceptance.md)
+
+- [업데이트 후보 통합](feature/release-preparation.md)
+
+- [스펙 기준선 검사](feature/spec-baseline-check.md)
+
+- [위험별 완료 기준 작성](feature/risk-based-acceptance.md)
+
+- [검사 입력 보정](feature/inspection-inputs.md)
+
 | 페이지 | 설명 |
 | --- | --- |
 | [핫픽스 검증](feature/hotfix-verification.md) | hotfix 진입과 sync·audit의 실행 근거 공유 |
@@ -34,6 +70,17 @@ type: index
 | [언어별 드리프트 검사](feature/drift-language-support.md) | 지원 범위·CLI·CI·감시 |
 
 ## 유닛
+
+- [checkRustProject](unit/rust/checkRustProject.md)
+
+- [readSpecSections](unit/baseline/readSpecSections.md)
+- [createSpecBaseline](unit/baseline/createSpecBaseline.md)
+- [inspectSpecBaseline](unit/baseline/inspectSpecBaseline.md)
+- [loadBaselinePolicy](unit/baseline/loadBaselinePolicy.md)
+- [readBaselineIssue](unit/baseline/readBaselineIssue.md)
+
+- [maskMarkdownExamples](unit/inspection/maskMarkdownExamples.md)
+- [readUnitUsage](unit/inspection/readUnitUsage.md)
 
 | 페이지 | 설명 |
 | --- | --- |

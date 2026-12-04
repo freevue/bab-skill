@@ -32,9 +32,9 @@ test('CI와 안내가 저장소 회귀 테스트만 실행한다', () => {
   }
 })
 
-test('플러그인 버전과 저장소·setup workflow의 버전 참조가 같다', () => {
+test('배포 템플릿은 패키지 버전이고 자체 CI는 이벤트 커밋을 검사한다', () => {
   const plugin = readJson(join(root, 'plugins/bab/plugin.json'))
-  const paths = ['.github/workflows/bab.yml', 'plugins/bab/skills/setup/assets/workflows/bab.yml']
+  const paths = ['plugins/bab/skills/setup/assets/workflows/bab.yml']
   for (const path of paths) {
     const content = readFileSync(join(root, path), 'utf8')
     const workflowRefs = [...content.matchAll(/^[ \t]*uses:[ \t]*freevue\/bab-skill\/\.github\/workflows\/bab-guard\.yml@([^\s]+)[ \t]*$/gm)]
@@ -44,4 +44,8 @@ test('플러그인 버전과 저장소·setup workflow의 버전 참조가 같�
     assert.deepEqual(workflowRefs, [`v${plugin.version}`], path)
     assert.deepEqual(babRefs, [`v${plugin.version}`], path)
   }
+  const ownWorkflow = readFileSync(join(root, '.github/workflows/bab.yml'), 'utf8')
+  assert.match(ownWorkflow, /uses: \.\/\.github\/workflows\/bab-guard\.yml/)
+  assert.match(ownWorkflow, /bab-ref: \$\{\{ github\.sha \}\}/)
+  assert.doesNotMatch(ownWorkflow, /pull_request\.head\.sha/)
 })

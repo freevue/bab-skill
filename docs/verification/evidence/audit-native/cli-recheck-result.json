@@ -1,0 +1,218 @@
+[
+  {
+    "name": "for",
+    "exitCode": 4,
+    "report": {
+      "hasIndex": true,
+      "pageCount": 2,
+      "referenceCount": 0,
+      "status": "incomplete",
+      "items": [],
+      "unverified": [
+        {
+          "target": "wiki/feature/sample.md",
+          "code": [
+            "src/lib.rs"
+          ],
+          "reason": "unsupported-syntax",
+          "message": "src/lib.rs: 수신자 타입을 확정하지 못한 메서드는 지원 밖입니다"
+        }
+      ],
+      "checkedPageCount": 1,
+      "unverifiedPageCount": 1,
+      "checkedTargets": [
+        "wiki/index.md",
+        "wiki/unit/app.md"
+      ]
+    }
+  },
+  {
+    "name": "if-let",
+    "exitCode": 4,
+    "report": {
+      "hasIndex": true,
+      "pageCount": 2,
+      "referenceCount": 0,
+      "status": "incomplete",
+      "items": [],
+      "unverified": [
+        {
+          "target": "wiki/feature/sample.md",
+          "code": [
+            "src/lib.rs"
+          ],
+          "reason": "unsupported-syntax",
+          "message": "src/lib.rs: 패턴 바인딩 관계는 지원 밖입니다"
+        }
+      ],
+      "checkedPageCount": 1,
+      "unverifiedPageCount": 1,
+      "checkedTargets": [
+        "wiki/index.md",
+        "wiki/unit/app.md"
+      ]
+    }
+  },
+  {
+    "name": "match",
+    "exitCode": 4,
+    "report": {
+      "hasIndex": true,
+      "pageCount": 2,
+      "referenceCount": 0,
+      "status": "incomplete",
+      "items": [],
+      "unverified": [
+        {
+          "target": "wiki/feature/sample.md",
+          "code": [
+            "src/lib.rs"
+          ],
+          "reason": "unsupported-syntax",
+          "message": "src/lib.rs: closure·match·중첩 함수의 바인딩 범위는 지원 밖입니다"
+        }
+      ],
+      "checkedPageCount": 1,
+      "unverifiedPageCount": 1,
+      "checkedTargets": [
+        "wiki/index.md",
+        "wiki/unit/app.md"
+      ]
+    }
+  },
+  {
+    "name": "closure",
+    "exitCode": 4,
+    "report": {
+      "hasIndex": true,
+      "pageCount": 2,
+      "referenceCount": 0,
+      "status": "incomplete",
+      "items": [],
+      "unverified": [
+        {
+          "target": "wiki/feature/sample.md",
+          "code": [
+            "src/lib.rs"
+          ],
+          "reason": "unsupported-syntax",
+          "message": "src/lib.rs: closure·match·중첩 함수의 바인딩 범위는 지원 밖입니다"
+        }
+      ],
+      "checkedPageCount": 1,
+      "unverifiedPageCount": 1,
+      "checkedTargets": [
+        "wiki/index.md",
+        "wiki/unit/app.md"
+      ]
+    }
+  },
+  {
+    "name": "borrowed-closure",
+    "exitCode": 4,
+    "report": {
+      "hasIndex": true,
+      "pageCount": 2,
+      "referenceCount": 0,
+      "status": "incomplete",
+      "items": [],
+      "unverified": [
+        {
+          "target": "wiki/feature/sample.md",
+          "code": [
+            "src/lib.rs"
+          ],
+          "reason": "unsupported-syntax",
+          "message": "src/lib.rs: closure·match·중첩 함수의 바인딩 범위는 지원 밖입니다"
+        }
+      ],
+      "checkedPageCount": 1,
+      "unverifiedPageCount": 1,
+      "checkedTargets": [
+        "wiki/index.md",
+        "wiki/unit/app.md"
+      ]
+    }
+  },
+  {
+    "name": "break-closure",
+    "exitCode": 4,
+    "report": {
+      "hasIndex": true,
+      "pageCount": 2,
+      "referenceCount": 0,
+      "status": "incomplete",
+      "items": [],
+      "unverified": [
+        {
+          "target": "wiki/feature/sample.md",
+          "code": [
+            "src/lib.rs"
+          ],
+          "reason": "unsupported-syntax",
+          "message": "src/lib.rs: closure·match·중첩 함수의 바인딩 범위는 지원 밖입니다"
+        }
+      ],
+      "checkedPageCount": 1,
+      "unverifiedPageCount": 1,
+      "checkedTargets": [
+        "wiki/index.md",
+        "wiki/unit/app.md"
+      ]
+    }
+  },
+  {
+    "name": "nested-function",
+    "exitCode": 4,
+    "report": {
+      "hasIndex": true,
+      "pageCount": 2,
+      "referenceCount": 0,
+      "status": "incomplete",
+      "items": [],
+      "unverified": [
+        {
+          "target": "wiki/feature/sample.md",
+          "code": [
+            "src/lib.rs"
+          ],
+          "reason": "unsupported-syntax",
+          "message": "src/lib.rs: closure·match·중첩 함수의 바인딩 범위는 지원 밖입니다"
+        }
+      ],
+      "checkedPageCount": 1,
+      "unverifiedPageCount": 1,
+      "checkedTargets": [
+        "wiki/index.md",
+        "wiki/unit/app.md"
+      ]
+    }
+  },
+  {
+    "name": "tuple-let",
+    "exitCode": 4,
+    "report": {
+      "hasIndex": true,
+      "pageCount": 2,
+      "referenceCount": 0,
+      "status": "incomplete",
+      "items": [],
+      "unverified": [
+        {
+          "target": "wiki/feature/sample.md",
+          "code": [
+            "src/lib.rs"
+          ],
+          "reason": "unsupported-syntax",
+          "message": "src/lib.rs: 패턴 바인딩 관계는 지원 밖입니다"
+        }
+      ],
+      "checkedPageCount": 1,
+      "unverifiedPageCount": 1,
+      "checkedTargets": [
+        "wiki/index.md",
+        "wiki/unit/app.md"
+      ]
+    }
+  }
+]
