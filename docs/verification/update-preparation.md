@@ -56,6 +56,7 @@ workflow 설명과 wiki 인덱스·이력의 충돌은 두 변경을 모두 유�
 
 후보 ZIP은 커밋의 plugins/bab 트리를 bab/ 접두사로 패키징합니다.
 추출한 모든 파일의 경로·내용을 후보 트리와 대조하고 두 manifest·설치 템플릿과 플러그인 로더 형식을 확인합니다.
+
 후보 ZIP 84개 파일이 Git 트리와 바이트 단위로 일치했고 추출본의 Claude plugin validate도 통과했습니다.
 [패키지 근거](evidence/package-candidate.json)에 트리 식별값·파일 수·ZIP 해시를 보존했습니다.
 변경 Markdown의 실제 로컬 링크 485개도 확인했으며 누락은 0개입니다. 템플릿 자리표시 4개는 제외했습니다.
