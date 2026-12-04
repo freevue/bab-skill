@@ -1,0 +1,10 @@
+{
+  "version": "3.1.0",
+  "files": 84,
+  "bytes": 156126,
+  "sha256": "b90188e72d6dd3d531a9e55a7c0e777056dbd823bd0b1cf4c4077012f7a52c23",
+  "pluginTree": "107344bd774b520ba3d8c0e8c8aafea58e92e0c2",
+  "comparison": "ZIP 파일 경로·내용 84개가 Git 트리와 바이트 일치",
+  "validation": "추출한 bab에서 claude plugin validate 통과",
+  "publication": "게시·사용자 설치 미실행"
+}
