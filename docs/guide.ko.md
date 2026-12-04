@@ -34,7 +34,7 @@ Husky가 이미 있으면 기존 훅을 유지합니다. 설치에 동의하면 
 
 ### 플러그인과 CI 업데이트
 
-아래 v3.0.0 고정 태그와 workflow 예시는 태그가 공개된 뒤에 사용합니다.
+아래 v3.1.0 고정 태그와 workflow 예시는 태그가 공개된 뒤에 사용합니다.
 
 Claude Code는 설치 범위를 확인한 뒤 같은 범위로 갱신합니다. 아래는 `user` 범위의 예시입니다.
 기존 범위가 `project` 또는 `local`이면 해당 프로젝트에서 같은 범위를 사용합니다.
@@ -55,17 +55,17 @@ codex plugin add bab@bab-skill
 마켓플레이스를 이전 태그에 고정했다면 고정 태그도 바꿉니다. Claude Code의 `--scope`는 기존 설치 범위를 사용합니다.
 
 ```bash
-claude plugin marketplace add 'freevue/bab-skill#v3.0.0' --scope local
+claude plugin marketplace add 'freevue/bab-skill#v3.1.0' --scope local
 claude plugin update bab@bab-skill --scope local
 ```
 
 ```bash
 codex plugin marketplace remove bab-skill
-codex plugin marketplace add freevue/bab-skill --ref v3.0.0
+codex plugin marketplace add freevue/bab-skill --ref v3.1.0
 codex plugin add bab@bab-skill
 ```
 
-플러그인과 GitHub Actions는 따로 갱신합니다. 태그 공개 후 대상 저장소의 `.github/workflows/bab.yml`에서 `uses`와 `bab-ref`를 모두 `v3.0.0`으로 맞춥니다.
+플러그인과 GitHub Actions는 따로 갱신합니다. 태그 공개 후 대상 저장소의 `.github/workflows/bab.yml`에서 `uses`와 `bab-ref`를 모두 `v3.1.0`으로 맞춥니다.
 이전 버전에서 갱신할 때는 [설치 템플릿](../plugins/bab/skills/setup/assets/workflows/bab.yml)의 이벤트와 권한도 대조합니다.
 
 setup은 기존 지침과 템플릿을 덮어쓰지 않습니다. bab의 로컬 체크아웃에서 다음 명령으로 차이를 확인합니다.
@@ -78,7 +78,7 @@ node plugins/bab/skills/setup/scripts/setup.mjs /대상/저장소 --instructions
 
 ### 호환성과 버전
 
-v3.1.0은 추가 기능과 검사 보정을 묶은 게시 전 후보입니다. [릴리스 준비](releases/v3.1.0.md)에서 범위·검증·업데이트·복구를 확인합니다. 기존 스킬 이름·상태·wiki 종류·기존 검사 상태 코드는 유지합니다.
+v3.1.0은 추가 기능과 검사 보정을 묶어 게시한 버전입니다. [릴리스 준비](releases/v3.1.0.md)에서 범위·검증·업데이트·복구를 확인합니다. 기존 스킬 이름·상태·wiki 종류·기존 검사 상태 코드는 유지합니다.
 
 v3.0.0에서는 `bab:simple-english`를 제거합니다. 한국어 스펙과 wiki는 [한글 작성 규칙](../plugins/bab/skills/wiki/references/writing-rules.md)을 따릅니다.
 독립 스킬을 호출하던 사용자는 한국어 문서 작성 흐름으로 옮겨야 합니다. [v3.0.0 릴리스 노트](releases/v3.0.0.md)에 변경과 검증 범위를 기록합니다.

@@ -4,7 +4,7 @@
   <p>에이전트와 바꿀 동작을 정하고, 구현과 검증까지 진행합니다.</p>
   <p>Claude Code · Codex · GitHub Actions</p>
   <p><a href="README.md">English</a> · <a href="README.ko.md">한국어</a></p>
-  <p><a href="docs/releases/v3.1.0.md">v3.1.0 후보</a> · <a href="https://github.com/freevue/bab-skill/releases/tag/v2.1.0">v2.1.0</a> · <a href="LICENSE">MIT</a></p>
+  <p><a href="docs/releases/v3.1.0.md">v3.1.0</a> · <a href="https://github.com/freevue/bab-skill/releases/tag/v2.1.0">v2.1.0</a> · <a href="LICENSE">MIT</a></p>
 </div>
 
 bab은 개발 작업에 쓰는 에이전트 스킬 모음입니다.
@@ -12,7 +12,7 @@ bab은 개발 작업에 쓰는 에이전트 스킬 모음입니다.
 
 [설치](#설치) · [빠른 시작](#빠른-시작) · [마일스톤](#마일스톤) · [변경 이력](docs/guide.ko.md#변경-이력) · [상세 가이드](docs/guide.ko.md)
 
-[v3.1.0 후보](docs/releases/v3.1.0.md)는 확정 내용 추적, 위험·독립 인수, 판단 반복 평가, 운영·설계 기록과 Rust 검사를 보완합니다. 아직 게시 전이며 설치 업데이트는 릴리스 공개 후 진행합니다.
+[v3.1.0](docs/releases/v3.1.0.md)는 확정 내용 추적, 위험·독립 인수, 판단 반복 평가, 운영·설계 기록과 Rust 검사를 보완합니다. 릴리스가 공개됐으며 설치 업데이트를 진행할 수 있습니다.
 
 [v3.0.0](docs/releases/v3.0.0.md)은 한글 문서 규칙과 PR 문장 품질 리포트를 추가하고 `bab:simple-english` 스킬을 제거합니다.
 
