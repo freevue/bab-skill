@@ -46,7 +46,7 @@ The calling agent also handles repository links separately.
 
 ### Plugin and CI updates
 
-Use the pinned v3.0.0 tag and workflow examples below after the tag is published.
+Use the pinned v3.1.0 tag and workflow examples below after the tag is published.
 
 For Claude Code, find the installation scope, then update within that scope. This example uses the `user` scope.
 If your installation uses `project` or `local`, run the update in that project with the same scope.
@@ -68,18 +68,18 @@ If you pinned the marketplace to an older tag, update that tag too.
 For Claude Code, use the existing installation scope with `--scope`.
 
 ```bash
-claude plugin marketplace add 'freevue/bab-skill#v3.0.0' --scope local
+claude plugin marketplace add 'freevue/bab-skill#v3.1.0' --scope local
 claude plugin update bab@bab-skill --scope local
 ```
 
 ```bash
 codex plugin marketplace remove bab-skill
-codex plugin marketplace add freevue/bab-skill --ref v3.0.0
+codex plugin marketplace add freevue/bab-skill --ref v3.1.0
 codex plugin add bab@bab-skill
 ```
 
 Update the plugin and GitHub Actions separately.
-After the tag is published, set both `uses` and `bab-ref` to `v3.0.0` in the target repository's `.github/workflows/bab.yml`.
+After the tag is published, set both `uses` and `bab-ref` to `v3.1.0` in the target repository's `.github/workflows/bab.yml`.
 When you update from an older version, compare the events and permissions with the [installation template](../plugins/bab/skills/setup/assets/workflows/bab.yml).
 
 Setup preserves existing instructions and templates.
@@ -94,7 +94,7 @@ Read the differences, then apply the changes that you need.
 
 ### Compatibility and versions
 
-v3.1.0 is an unpublished candidate with additional features and inspection fixes. Read the [release preparation](releases/v3.1.0.md) for scope, checks, update steps, and recovery. Existing skill names, statuses, wiki types, and existing inspection status codes remain unchanged.
+v3.1.0 is a published release with additional features and inspection fixes. Read the [release preparation](releases/v3.1.0.md) for scope, checks, update steps, and recovery. Existing skill names, statuses, wiki types, and existing inspection status codes remain unchanged.
 
 v3.0.0 removes `bab:simple-english`. Korean specs and wiki pages use the [Korean writing rules](../plugins/bab/skills/wiki/references/writing-rules.md).
 Callers of the removed skill must use the Korean documentation workflow. Read the [v3.0.0 release notes](releases/v3.0.0.md) for the changes and verification scope.
